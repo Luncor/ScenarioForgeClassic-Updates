@@ -1,81 +1,124 @@
-name: Scenario Forge - Public Windows x64 Build and Release
+name: Scenario Forge - Public Windows x64 Build, Test and Release
 
 on:
   repository_dispatch:
     types:
       - scenarioforge_build
+      - scenarioforge_test_build
   workflow_dispatch:
     inputs:
-      source_sha:
-        description: "40-character commit SHA from Luncor/ScenarioForge"
+      source_ref:
+        description: "Private source branch (test builds are restricted to the God Class development branch)"
         required: true
+        default: "refactor/main-window-god-class"
         type: string
-      publish_release:
-        description: "Publish a GitHub Release after the build (leave off for a safe build-only test)"
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: write
 
 concurrency:
-  group: scenario-forge-public-windows-${{ github.event.client_payload.source_sha || inputs.source_sha }}
+  group: scenario-forge-public-windows-${{ github.event.client_payload.source_sha || inputs.source_ref || github.run_id }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build and package Windows x64
+    name: Build Scenario Forge Windows x64
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs:
+      build_mode: ${{ steps.source.outputs.build_mode }}
+      source_sha: ${{ steps.revision.outputs.source_sha }}
       app_version: ${{ steps.version.outputs.app_version }}
-      publish_release: ${{ steps.source.outputs.publish_release }}
     steps:
-      - name: Validate the requested private source commit
+      - name: Validate the requested private source
         id: source
         shell: pwsh
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
           SOURCE_REPOSITORY: ${{ github.event.client_payload.source_repository }}
           SOURCE_REF: ${{ github.event.client_payload.source_ref }}
           EVENT_SOURCE_SHA: ${{ github.event.client_payload.source_sha }}
-          INPUT_SOURCE_SHA: ${{ inputs.source_sha }}
-          INPUT_PUBLISH_RELEASE: ${{ inputs.publish_release }}
+          INPUT_SOURCE_REF: ${{ inputs.source_ref }}
         run: |
           $ErrorActionPreference = 'Stop'
+          $publish = 'false'
+          $requestedSha = ''
           if ($env:EVENT_NAME -eq 'repository_dispatch') {
             if ($env:SOURCE_REPOSITORY -ne 'Luncor/ScenarioForge') {
               throw "Unexpected source repository: $($env:SOURCE_REPOSITORY)"
             }
-            if ($env:SOURCE_REF -ne 'main') {
-              throw "Only the private main branch may be released. Received: $($env:SOURCE_REF)"
+
+            if ($env:EVENT_ACTION -eq 'scenarioforge_build') {
+              if ($env:SOURCE_REF -ne 'main') {
+                throw "Production builds are restricted to private main. Received: $($env:SOURCE_REF)"
+              }
+              $mode = 'production'
+              $expectedRef = 'main'
+              $publish = 'true'
+            } elseif ($env:EVENT_ACTION -eq 'scenarioforge_test_build') {
+              if ($env:SOURCE_REF -ne 'refactor/main-window-god-class') {
+                throw "God Class test builds are restricted to refactor/main-window-god-class. Received: $($env:SOURCE_REF)"
+              }
+              $mode = 'test'
+              $expectedRef = 'refactor/main-window-god-class'
+            } else {
+              throw "Unsupported repository_dispatch event: $($env:EVENT_ACTION)"
             }
-            $sha = $env:EVENT_SOURCE_SHA
-            $publish = 'true'
+
+            $requestedSha = $env:EVENT_SOURCE_SHA
+            $checkoutRef = $requestedSha
           } else {
-            $sha = $env:INPUT_SOURCE_SHA
-            $publish = if ($env:INPUT_PUBLISH_RELEASE -eq 'true') { 'true' } else { 'false' }
+            # A manual run on this public repository is test-only. It cannot
+            # create a production release or update manifest.
+            if ($env:INPUT_SOURCE_REF -ne 'refactor/main-window-god-class') {
+              throw "Manual builds are test-only and restricted to refactor/main-window-god-class. Received: $($env:INPUT_SOURCE_REF)"
+            }
+            $mode = 'test'
+            $expectedRef = 'refactor/main-window-god-class'
+            $checkoutRef = $expectedRef
           }
 
-          if ([string]::IsNullOrWhiteSpace($sha) -or $sha -notmatch '^[0-9a-fA-F]{40}$') {
-            throw 'A valid 40-character source commit SHA is required.'
+          if ([string]::IsNullOrWhiteSpace($checkoutRef)) {
+            throw 'A private source revision or approved source branch is required.'
+          }
+          if (-not [string]::IsNullOrWhiteSpace($requestedSha) -and $requestedSha -notmatch '^[0-9a-fA-F]{40}$') {
+            throw 'The requested source commit must be a valid 40-character SHA.'
           }
 
-          $sha = $sha.ToLowerInvariant()
-          "sha=$sha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "build_mode=$mode" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "source_ref=$expectedRef" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "checkout_ref=$checkoutRef" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "requested_sha=$requestedSha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           "publish_release=$publish" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Host "Source: Luncor/ScenarioForge@$sha"
-          Write-Host "Publish release: $publish"
+          Write-Host "Build mode: $mode"
+          Write-Host "Private source branch: $expectedRef"
+          Write-Host "Requested source SHA: $(if ($requestedSha) { $requestedSha } else { '(latest branch head)' })"
+          Write-Host "Production release: $publish"
 
       - name: Checkout private Scenario Forge source
         uses: actions/checkout@v4
         with:
           repository: Luncor/ScenarioForge
-          ref: ${{ steps.source.outputs.sha }}
+          ref: ${{ steps.source.outputs.checkout_ref }}
           token: ${{ secrets.SOURCE_READ_TOKEN }}
           path: source
           persist-credentials: false
+
+      - name: Confirm the exact private source revision
+        id: revision
+        shell: pwsh
+        working-directory: source
+        env:
+          REQUESTED_SHA: ${{ steps.source.outputs.requested_sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $actualSha = (git rev-parse HEAD).Trim().ToLowerInvariant()
+          if ($env:REQUESTED_SHA -and $actualSha -ne $env:REQUESTED_SHA.ToLowerInvariant()) {
+            throw "Checked out source SHA $actualSha does not match requested SHA $($env:REQUESTED_SHA)."
+          }
+          "source_sha=$actualSha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "Verified private source: Luncor/ScenarioForge@$actualSha"
 
       - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
@@ -90,13 +133,31 @@ jobs:
       - name: Build the Turkish Ahenk Cep helper
         shell: pwsh
         working-directory: source
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
         run: |
           $ErrorActionPreference = 'Stop'
-          $env:RUSTFLAGS = '-C target-feature=+crt-static'
           cargo build --manifest-path tools/TurkishTts/Cargo.toml --release --target x86_64-pc-windows-msvc
           if ($LASTEXITCODE -ne 0) { throw "Turkish speech helper build failed with exit code $LASTEXITCODE." }
 
+      - name: Confirm pinned .NET SDK
+        shell: pwsh
+        working-directory: source
+        run: |
+          $sdk = dotnet --version
+          Write-Host "Selected SDK: $sdk"
+          if (-not $sdk.StartsWith('10.')) { throw "Expected .NET 10 SDK from global.json, got $sdk." }
+
+      - name: Run isolated STA safety checks
+        shell: pwsh
+        working-directory: source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet run --project tests/ScenarioForge.SafetyChecks/ScenarioForge.SafetyChecks.csproj --configuration Release
+          if ($LASTEXITCODE -ne 0) { throw "Scenario Forge isolated STA safety checks failed with exit code $LASTEXITCODE." }
+
       - name: Ensure Inno Setup is available
+        if: steps.source.outputs.build_mode == 'production'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -122,23 +183,74 @@ jobs:
             if (-not $iscc) { throw "ISCC.exe was not found after installing Inno Setup." }
           }
 
-      - name: Confirm pinned .NET SDK
+      - name: Build isolated Scenario Forge Test ZIP
+        if: steps.source.outputs.build_mode == 'test'
         shell: pwsh
         working-directory: source
         run: |
-          $sdk = dotnet --version
-          Write-Host "Selected SDK: $sdk"
-          if (-not $sdk.StartsWith('10.')) { throw "Expected .NET 10 SDK from global.json, got $sdk." }
+          $ErrorActionPreference = 'Stop'
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./Build-Windows.ps1 -TestBuild
+          if ($LASTEXITCODE -ne 0) { throw "Isolated Scenario Forge Test build failed with exit code $LASTEXITCODE." }
 
-      - name: Restore and publish application
+      - name: Verify isolated Test package identity and contents
+        if: steps.source.outputs.build_mode == 'test'
+        shell: pwsh
+        working-directory: source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Resolve-Path ./dist/ScenarioForge-Test-0.6.13.zip -ErrorAction Stop
+          $inspection = Join-Path $env:RUNNER_TEMP 'scenarioforge-test-package-inspection'
+          if (Test-Path -LiteralPath $inspection) { Remove-Item -LiteralPath $inspection -Recurse -Force }
+          New-Item -ItemType Directory -Path $inspection -Force | Out-Null
+          Expand-Archive -LiteralPath $package.Path -DestinationPath $inspection -Force
+
+          $app = Join-Path $inspection 'App\ScenarioForge.exe'
+          $notes = Join-Path $inspection 'TEST-BUILD-NOTES.txt'
+          $launcher = Join-Path $inspection 'Start-ScenarioForge-Test.bat'
+          if (-not (Test-Path -LiteralPath $app)) { throw 'The isolated test executable is missing.' }
+          if (-not (Test-Path -LiteralPath $notes)) { throw 'TEST-BUILD-NOTES.txt is missing; this may not be an isolated test package.' }
+          if (-not (Test-Path -LiteralPath $launcher)) { throw 'The isolated test launcher is missing.' }
+          if (Get-ChildItem -LiteralPath $inspection -Filter 'ScenarioForge-Setup-*.exe' -File -Recurse) {
+            throw 'A production installer was found inside the test package. Refusing to publish it.'
+          }
+
+          Write-Host 'Verified isolated Scenario Forge Test package.'
+          Write-Host 'Version: 0.6.13'
+          Write-Host 'Separate ScenarioForge-Test profile and project root are enforced by the test build.'
+          Write-Host 'No installer or production update manifest is included.'
+
+      - name: Publish isolated Scenario Forge Test prerelease
+        if: steps.source.outputs.build_mode == 'test'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: scenarioforge-test-0.6.13-run-${{ github.run_id }}
+          name: Scenario Forge TEST 0.6.13 — God Class — Run #${{ github.run_number }}
+          body: |
+            **TEST BUILD ONLY — NOT A PRODUCTION RELEASE**
+
+            This portable ZIP is built from the private God Class development branch.
+            It runs under the separate ScenarioForge-Test profile and project root.
+            The production updater is disabled. It does not contain an installer or
+            a production latest.json manifest and cannot become the public latest release.
+
+            Private source commit: ${{ steps.revision.outputs.source_sha }}
+          files: source/dist/ScenarioForge-Test-0.6.13.zip
+          token: ${{ github.token }}
+          prerelease: true
+          make_latest: false
+          fail_on_unmatched_files: true
+
+      - name: Restore and publish production application
+        if: steps.source.outputs.build_mode == 'production'
         shell: pwsh
         working-directory: source
         run: |
           $ErrorActionPreference = 'Stop'
           pwsh -NoProfile -ExecutionPolicy Bypass -File ./Build-Windows.ps1
-          if ($LASTEXITCODE -ne 0) { throw "Build-Windows.ps1 failed with exit code $LASTEXITCODE." }
+          if ($LASTEXITCODE -ne 0) { throw "Production Build-Windows.ps1 failed with exit code $LASTEXITCODE." }
 
-      - name: Verify installer and application payload
+      - name: Verify production installer and application payload
+        if: steps.source.outputs.build_mode == 'production'
         shell: pwsh
         working-directory: source
         run: |
@@ -146,7 +258,7 @@ jobs:
           $app = Resolve-Path ./dist/App/ScenarioForge.exe -ErrorAction Stop
           $installer = Get-ChildItem ./dist/Installer/ScenarioForge-Setup-*.exe -File |
             Sort-Object LastWriteTime -Descending | Select-Object -First 1
-          if (-not $installer) { throw "The Setup.exe package was not created." }
+          if (-not $installer) { throw "The production Setup.exe package was not created." }
           $nativeRoot = Resolve-Path ./dist/App/runtimes/win-x64/native -ErrorAction Stop
           $vulkanLlama = Join-Path $nativeRoot 'vulkan/llama.dll'
           $vulkanBackend = Join-Path $nativeRoot 'vulkan/ggml-vulkan.dll'
@@ -167,18 +279,19 @@ jobs:
           Write-Host ("Installer size: {0:N1} MB" -f ($installer.Length / 1MB))
           Write-Host "Native Vulkan and ONNX dependencies verified."
 
-      - name: Read application version
+      - name: Read production application version
         id: version
+        if: steps.source.outputs.build_mode == 'production'
         shell: pwsh
         working-directory: source
         run: |
           [xml]$project = Get-Content ./src/ScenarioForge/ScenarioForge.csproj
           $appVersion = [string]$project.Project.PropertyGroup.Version
-          if ([string]::IsNullOrWhiteSpace($appVersion)) { throw "Application version is missing." }
+          if ([string]::IsNullOrWhiteSpace($appVersion)) { throw "Production application version is missing." }
           "app_version=$appVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Host "Scenario Forge version: $appVersion"
+          Write-Host "Production Scenario Forge version: $appVersion"
 
-      - name: Create SHA-256 update manifest
+      - name: Create production SHA-256 update manifest
         if: steps.source.outputs.publish_release == 'true'
         shell: pwsh
         working-directory: source
@@ -188,12 +301,12 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $version = $env:APP_VERSION
           if ($version -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') {
-            throw "The application has an invalid release version: $version"
+            throw "The production application has an invalid version: $version"
           }
 
           $installerPath = Join-Path (Resolve-Path ./dist/Installer).Path "ScenarioForge-Setup-$version.exe"
           if (-not (Test-Path -LiteralPath $installerPath -PathType Leaf)) {
-            throw "The expected Setup.exe was not found: $installerPath"
+            throw "The expected production Setup.exe was not found: $installerPath"
           }
 
           $updateVersion = $version
@@ -215,17 +328,17 @@ jobs:
 
           $manifestPath = Join-Path (Split-Path -Parent $installerPath) 'latest.json'
           $manifest | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $manifestPath -Encoding utf8
-          Write-Host "Update manifest:"
+          Write-Host "Production update manifest:"
           Get-Content -LiteralPath $manifestPath
 
-      - name: Publish public update release
+      - name: Publish production update release
         if: steps.source.outputs.publish_release == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.app_version }}
           name: Scenario Forge v${{ steps.version.outputs.app_version }}
           target_commitish: main
-          body: "Automated Windows x64 release for Scenario Forge."
+          body: "Production Windows x64 release built exclusively from Luncor/ScenarioForge main."
           files: |
             source/dist/Installer/ScenarioForge-Setup-${{ steps.version.outputs.app_version }}.exe
             source/dist/Installer/latest.json
