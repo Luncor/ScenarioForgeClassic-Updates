@@ -1,0 +1,2 @@
+Scenario Forge Stage 18 page-transition extraction check-only request.
+Run the exact-source Windows x64 build and complete isolated STA SafetyChecks suite; do not create a Test ZIP or release.
