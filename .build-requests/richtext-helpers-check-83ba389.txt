@@ -1,0 +1,3 @@
+Scenario Forge rich-text helper extraction check, remaining method-group reference fixed.
+
+Validate Windows x64 WPF compilation and the complete isolated STA SafetyChecks suite against this exact source. Includes Unicode emoji candidate detection edge cases, detached serialization-copy preservation and formatting, shared nested rich-text traversal through Paragraph/Section/List/Table, RTF and Introduction image save/load/recovery regressions. Check-only: no Test ZIP, installer, prerelease or production manifest.
