@@ -1,0 +1,19 @@
+Scenario Forge combined Windows Test package request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: 24a18229c0764ff6b89d4711960471afd200cffd
+
+Build purpose:
+Create one combined Test ZIP for the Asset Library full-size preview fix and the completed Stage 7 WorkspaceSidebarView extraction. This is a TEST prerelease only.
+
+Validation requirements:
+- Windows x64 .NET 10 build.
+- Run the complete isolated STA SafetyChecks suite.
+- Preserve Test-profile isolation and the existing package-identity verification.
+- Include the Asset Library thumbnail click -> full-size image viewer fix from source commit 173fd3949d1541763252c7947f3c654d563f9503.
+- Include the 495-assertion Stage 7 sidebar check from the exact application source revision above.
+- Preserve existing prerelease Test packages.
+- Do not create a production installer, production release, or modify latest.json.
+
+The user will perform one combined manual test after the package is published.
