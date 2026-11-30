@@ -1,0 +1,2 @@
+Check-only validation after adding the missing ScenarioForge.Services namespace to the runtime language-dictionary audit.
+No Test ZIP, installer, or release.
