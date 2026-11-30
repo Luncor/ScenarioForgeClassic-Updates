@@ -309,7 +309,7 @@ jobs:
         working-directory: source
         run: |
           [xml]$project = Get-Content ./src/ScenarioForge/ScenarioForge.csproj
-          $appVersion = [string]$project.Project.PropertyGroup.Version
+          $appVersion = ([string]$project.Project.PropertyGroup.Version).Trim()
           if ([string]::IsNullOrWhiteSpace($appVersion)) { throw "Production application version is missing." }
           "app_version=$appVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "Production Scenario Forge version: $appVersion"
@@ -322,7 +322,7 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.app_version }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $version = $env:APP_VERSION
+          $version = ($env:APP_VERSION ?? '').Trim()
           if ($version -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') {
             throw "The production application has an invalid version: $version"
           }
