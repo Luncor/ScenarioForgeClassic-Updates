@@ -1,0 +1,2 @@
+source-sha=f184de8db55a49c6ccaffc3b052be71f68e146a9
+purpose=Combined Stage 11 Windows x64 Test profile package after 658 passing STA safety assertions. Test package only; never publish production installer, latest.json, or production release.
