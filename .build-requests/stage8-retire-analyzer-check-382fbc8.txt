@@ -1,0 +1,2 @@
+Check-only validation of the retired project-wide analyzer cleanup and read-only translation dictionary audit.
+No Test ZIP or release should be created.
