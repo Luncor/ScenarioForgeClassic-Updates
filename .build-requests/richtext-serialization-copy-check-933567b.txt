@@ -1,0 +1,3 @@
+Scenario Forge RichTextEditor document utility and Unicode serialization-copy extraction check.
+
+Validate RichTextDocumentUtilities paragraph traversal order through Paragraph, Section, List and Table; local formatting-copy semantics; detached Unicode serialization copy for single and compound EmojiInline visuals; original FlowDocument/EmojiInline preservation; the existing GetRtf, embedded XamlPackage, linked Introduction save/load, editor reuse and failed-save recovery STA coverage; complete isolated STA SafetyChecks and Windows x64 WPF build. This is check-only: do not create a Test ZIP, installer, prerelease or production manifest.
