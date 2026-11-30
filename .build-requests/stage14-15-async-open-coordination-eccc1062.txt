@@ -1,0 +1,11 @@
+Scenario Forge Stage 14-15 asynchronous UI and project-open coordination safety check
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source commit: eccc106238625bd4f535532f5286aefd3c7f0751
+
+Requested workflow mode: check only.
+
+Compile the exact private source revision and run the complete isolated Windows STA SafetyChecks suite. Include the asynchronous UI operation boundary tests and project-open task coordination tests for in-flight deduplication, independent project loads, success/failure cleanup and retry.
+
+Do not create or publish a Test ZIP, installer, production release, production latest.json manifest, or production update. Keep production main and production user data untouched.
