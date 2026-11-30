@@ -1,0 +1,3 @@
+Scenario Forge RichTextEditor Unicode serialization-copy check, formatted emoji-only fixture.
+
+Validate the exact-source Windows x64 WPF build and full isolated STA suite. The source test now exercises the same special emoji-only rendering path used by RichTextEditor and separately verifies visual EmojiInline removal, ordinary text formatting, and bold/font-size preservation when visual emoji controls become Unicode Runs. Also validate live-document/EmojiInline instance preservation and Paragraph/Section/List/Table traversal. Check-only: do not create a Test ZIP, installer, prerelease or production manifest.
