@@ -1,0 +1,2 @@
+Scenario Forge 0.6.17 grouped recovery + Stage 17 Windows x64 Test package request.
+The exact private source was already verified with the check-only workflow. This package uses the corrected project-version-driven Test ZIP naming.
