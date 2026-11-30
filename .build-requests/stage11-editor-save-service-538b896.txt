@@ -1,0 +1,2 @@
+Check-only Windows x64 compile and isolated STA safety validation of WorkspaceEditorSaveService, including serializer failures, write ordering, partial-write retries and unchanged Introduction recovery-copy behavior.
+No Test ZIP, installer, release, or production manifest.
