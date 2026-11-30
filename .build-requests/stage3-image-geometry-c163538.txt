@@ -1,0 +1,14 @@
+Scenario Forge isolated Test build request
+
+Purpose: validate Stage 3 RichTextEditor Introduction image geometry extraction.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: c163538df2fb4dab994f2742edb0880df8465101
+
+Scope:
+- Extract pure Introduction image drag/resize geometry into IntroductionImageGeometry.
+- Keep WPF controls, event hookup, mouse sampling, embedded image hosting, serialization and persistence in RichTextEditor.
+- Run the full existing isolated STA SafetyChecks suite.
+- Publish a ScenarioForge-Test prerelease only.
+
+This request is TEST-ONLY. Do not create a production installer or update latest.json.
