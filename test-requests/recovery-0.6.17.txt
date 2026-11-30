@@ -1,0 +1,2 @@
+Scenario Forge recovery Test 0.6.17
+[test-build] source-sha=5b9c6c4eb21b1b38855a215daaefb3624fdbad4e source-branch=refactor/main-window-god-class
