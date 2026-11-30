@@ -1,0 +1,3 @@
+Scenario Forge RichTextEditor recovery/failure-path check.
+
+Validate malformed RTF fallback, linked Introduction save cleanup after a later referenced image is missing, exact live image-host/selection restoration and successful retry, complete isolated STA SafetyChecks suite and Windows x64 WPF build. This is a check-only request: do not create a Test ZIP, installer, prerelease or production manifest.
