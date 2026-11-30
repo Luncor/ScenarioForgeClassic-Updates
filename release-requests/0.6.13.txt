@@ -2,7 +2,7 @@ Scenario Forge 0.6.13 production build request
 
 Private source repository: Luncor/ScenarioForge
 Private source branch: main
-Exact private source SHA: ef8db86230fb171584cb45e0daee0082b7160c16
+Exact private source SHA: 3dee21c1ef6d220138d4573cdf49e2bed8571504
 
 Requested actions:
 - Run the public Windows x64 production build.
