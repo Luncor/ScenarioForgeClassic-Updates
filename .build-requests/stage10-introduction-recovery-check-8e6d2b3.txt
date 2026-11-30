@@ -1,0 +1,2 @@
+Check-only Windows x64 and full isolated STA validation for Stage 10 IntroductionDocumentRecoveryService extraction.
+Please do not create a Test ZIP, installer, release, or production manifest.
