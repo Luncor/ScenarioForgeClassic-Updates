@@ -1,0 +1,2 @@
+Scenario Forge Stage 17 exact-source Windows x64 / STA check-only request.
+The request runs the isolated safety suite and compiles the Windows WPF application without producing a Test ZIP or release.
