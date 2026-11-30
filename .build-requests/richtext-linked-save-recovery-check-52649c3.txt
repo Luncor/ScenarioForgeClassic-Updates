@@ -1,0 +1,3 @@
+Scenario Forge linked Introduction failed-save recovery check, non-destructive fixture revision.
+
+Validate the existing RTF and linked Introduction regression suite plus the new deterministic failure case where a later image reference is temporarily pointed at a missing project-relative path after an earlier image host has been detached. Confirm finally restores the exact host/image instances, selection handles, context menu, tooltip, text and clean state, and that a retry succeeds while the original image file remains untouched. Full isolated STA SafetyChecks and Windows x64 WPF build only; do not create a Test ZIP, installer, prerelease or production manifest.
