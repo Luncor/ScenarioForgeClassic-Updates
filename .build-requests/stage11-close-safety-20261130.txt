@@ -1,0 +1,2 @@
+source-sha=213687ed060f8dae43acbb5603c7e60fc510aab2
+purpose=Stage 11 isolated Windows x64 compile and STA safety checks only; no Test ZIP or release.
