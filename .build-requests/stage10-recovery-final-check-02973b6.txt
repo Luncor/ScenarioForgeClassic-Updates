@@ -1,0 +1,2 @@
+Check-only Windows x64 and full isolated STA validation of IntroductionDocumentRecoveryService after namespace and synthetic test-profile cleanup fixes.
+No Test ZIP, installer, release, or production manifest.
