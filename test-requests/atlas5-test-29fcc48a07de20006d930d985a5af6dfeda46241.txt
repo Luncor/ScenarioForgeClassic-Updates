@@ -1,0 +1,6 @@
+Isolated Scenario Forge Test ZIP request for Atlas 5 visual prototype.
+Private repository: Luncor/ScenarioForge
+Private source branch: visual/atlas5-crimson-frames
+Private source SHA: 29fcc48a07de20006d930d985a5af6dfeda46241
+Expected source application version: 0.6.14
+Publish as a Test prerelease only. Do not publish production installer, latest.json, or stable release.
