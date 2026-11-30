@@ -1,0 +1,17 @@
+Scenario Forge isolated Test build request
+
+Purpose: validate Qwen3 retirement cleanup.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: ce990ec792a318f5daa7d421da952b0a8d2815c3
+
+Expected retained features:
+- Native C# text analysis
+- Standalone MiniLM advisory sentence-similarity analysis
+- Harper grammar analysis
+- Tencent Hy-MT2 local translation (LLamaSharp/Vulkan retained only for this feature)
+
+Expected removed features:
+- Qwen3 GGUF download/installation, runtime, Stage 1/Stage 2 analysis, whole-field rewrite, related settings/UI/helpers/tests.
+
+This request is TEST-ONLY. Do not create a production installer or update latest.json.
