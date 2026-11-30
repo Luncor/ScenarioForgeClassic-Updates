@@ -1,0 +1,11 @@
+Scenario Forge Stage 15 project-open coordinator context-safety check
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source commit: 2bf0680f19dca597eb9d710ea393e13ffeee39b4
+
+Requested workflow mode: check only.
+
+Compile the exact private source revision and run the complete isolated Windows STA SafetyChecks suite. Validate project-open request coalescing, independent project loads, cleanup/retry after failure, and that the WPF-free coordinator does not require the caller's SynchronizationContext for its cleanup continuation.
+
+Do not create or publish a Test ZIP, installer, production release, production latest.json manifest, or production update. Keep production main and production user data untouched.
