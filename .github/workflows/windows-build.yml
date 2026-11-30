@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[production-release]') || contains(github.event.head_commit.message, '[test-build]')
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[production-release]') || contains(github.event.head_commit.message, '[test-build]') || contains(github.event.head_commit.message, '[test-check]')
     name: Build Scenario Forge Windows x64
     runs-on: windows-latest
     timeout-minutes: 90
@@ -82,8 +82,10 @@ jobs:
             # never set publish_release=true.
             $isProductionRequest = $env:PUBLIC_COMMIT_MESSAGE -match '\[production-release\]'
             $isTestRequest = $env:PUBLIC_COMMIT_MESSAGE -match '\[test-build\]'
-            if ($isProductionRequest -eq $isTestRequest) {
-              throw 'Public push commits must contain exactly one of [production-release] or [test-build].'
+            $isTestCheckRequest = $env:PUBLIC_COMMIT_MESSAGE -match '\[test-check\]'
+            $requestCount = @(@($isProductionRequest, $isTestRequest, $isTestCheckRequest) | Where-Object { $_ }).Count
+            if ($requestCount -ne 1) {
+              throw 'Public push commits must contain exactly one of [production-release], [test-build] or [test-check].'
             }
 
             $shaMatch = [regex]::Match($env:PUBLIC_COMMIT_MESSAGE, 'source-sha=([0-9a-fA-F]{40})')
@@ -97,8 +99,13 @@ jobs:
               $mode = 'production'
               $expectedRef = 'main'
               $publish = 'true'
-            } else {
+            } elseif ($isTestRequest) {
               $mode = 'test'
+              $expectedRef = 'refactor/main-window-god-class'
+            } else {
+              # Compile and run the isolated STA safety suite without creating or
+              # publishing a Test ZIP. This keeps development checkpoints cheap.
+              $mode = 'check'
               $expectedRef = 'refactor/main-window-god-class'
             }
           } else {
@@ -164,6 +171,7 @@ jobs:
           targets: x86_64-pc-windows-msvc
 
       - name: Build the Turkish Ahenk Cep helper
+        if: steps.source.outputs.build_mode != 'check'
         shell: pwsh
         working-directory: source
         env:

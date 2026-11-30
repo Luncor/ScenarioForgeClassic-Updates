@@ -1,0 +1,13 @@
+Scenario Forge Windows compile and isolated STA check request
+
+Purpose: validate the first Stage 7 WorkspaceSidebarView extraction without generating a Test ZIP or publishing a prerelease.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: 310cc204e8f7578d4948ba16253bdadc16794785
+
+Scope:
+- Compile the Scenario Forge application and SafetyChecks project with the pinned .NET 10 SDK.
+- Run the complete isolated STA SafetyChecks suite, including the new WorkspaceLayoutMetrics and navigation descriptor checks.
+- Do not create a Test ZIP, installer, release, or production update manifest.
+
+This request is CHECK-ONLY. Do not publish any release or package.
