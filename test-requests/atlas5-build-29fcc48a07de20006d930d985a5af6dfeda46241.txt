@@ -1,0 +1,6 @@
+Isolated Scenario Forge Test package build request for Atlas 5 review.
+Private repository: Luncor/ScenarioForge
+Private source branch: visual/atlas5-crimson-frames
+Private source SHA: 29fcc48a07de20006d930d985a5af6dfeda46241
+Build mode: test only. Publish only the isolated ScenarioForge-Test ZIP prerelease.
+Production installer, production manifest, and production release must remain skipped.
