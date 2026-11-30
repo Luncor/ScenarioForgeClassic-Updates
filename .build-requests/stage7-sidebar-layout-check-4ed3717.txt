@@ -1,0 +1,16 @@
+Scenario Forge Windows compile and isolated STA check request
+
+Purpose: validate the corrected WorkspaceSidebarView menu grouping and the WPF sidebar interaction tests without generating a Test ZIP or publishing a prerelease.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: 4ed37172df8a36dffbc329a3dc711f028d564628
+
+Scope:
+- Compile the Scenario Forge application and SafetyChecks project with the pinned .NET 10 SDK.
+- Run the complete isolated STA SafetyChecks suite.
+- Validate the WorkspaceSidebarView in Classic, Codex and Game Hub, including the original primary navigation / Lore categories / Add Category / secondary navigation order.
+- Verify synthetic legacy Introduction image handles are detached before temporary fixture cleanup.
+- Do not install Rust speech-helper tooling or build the Turkish speech helper.
+- Do not create a Test ZIP, installer, release, or production update manifest.
+
+This request is CHECK-ONLY. Do not publish any release or package.
