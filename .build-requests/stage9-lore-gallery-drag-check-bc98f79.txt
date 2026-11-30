@@ -1,0 +1,2 @@
+Check-only Windows x64 validation for Stage 8 analyzer retirement, read-only localization audit, and Stage 9 Lore gallery drag controller extraction.
+No Test ZIP, installer, release, or production manifest.
