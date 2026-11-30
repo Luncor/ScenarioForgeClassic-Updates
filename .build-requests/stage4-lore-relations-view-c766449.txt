@@ -1,0 +1,16 @@
+Scenario Forge isolated Test build request
+
+Purpose: revalidate Stage 4 LoreRelationsView extraction after a compile correction.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: c7664492f054f17dea42492d8573fcf0d80c9f14
+
+Scope:
+- Extract Game Hub Lore relationship presentation to LoreRelationsView.
+- Keep typed/legacy relationship projection in LoreRelationService.
+- Keep dialog ownership, add/edit/remove mutation, linked-card synchronization and persistence in ProjectWorkspace.
+- Preserve the Classic linked-card view.
+- Run the full isolated STA SafetyChecks suite.
+- Publish a ScenarioForge-Test prerelease only.
+
+This request is TEST-ONLY. Do not create a production installer or update latest.json.
