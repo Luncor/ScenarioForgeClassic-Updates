@@ -1,0 +1,1 @@
+Check-only Windows x64 compile and isolated STA safety validation after adding the explicit System.IO test import and aligning editor serializer callback types with RichTextEditor.GetRtf(). No Test ZIP, installer, release, or production manifest.
