@@ -1,0 +1,16 @@
+Scenario Forge isolated Test build request
+
+Purpose: validate Stage 5 card image gallery and ProjectImageService extraction.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: e072fb59a49dc174f997993bdda87f63ec380b2d
+
+Scope:
+- Extract card-level Lore gallery presentation and lazy thumbnail rendering into CardImageGalleryView.
+- Keep the existing full-size CardImageGalleryDialog read-only viewer.
+- Extract project image path resolution, content-addressed import, safe unused-image deletion and duplicate image merge into ProjectImageService.
+- Preserve project/card/profile/Introduction/usage references and the existing JSON storage/write order.
+- Run the full isolated STA SafetyChecks suite, including synthetic project image-file operation checks.
+- Publish a ScenarioForge-Test prerelease only.
+
+This request is TEST-ONLY. Do not create a production installer or update latest.json.
