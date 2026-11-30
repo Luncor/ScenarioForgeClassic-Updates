@@ -1,0 +1,2 @@
+Check-only Windows x64 and full isolated STA validation of WorkspaceSaveCoordinator and its synthetic failure/order checks.
+No Test ZIP, installer, release, or production manifest.
