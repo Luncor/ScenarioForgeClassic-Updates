@@ -1,0 +1,3 @@
+Scenario Forge rich-text utilities and Unicode emoji detector check, final traversal text fixture adjustment.
+
+Validate exact-source Windows x64 WPF compilation and the complete isolated STA suite. Cover paragraph traversal order through Paragraph, Section, List and Table while ignoring the WPF list bullet marker; preserve detached Unicode serialization copy, EmojiInline instances and formatting; test emoji candidates including isolated UTF-16 halves, ZWJ, flags, keycaps and non-emoji supplementary scalars; run all existing RTF, XamlPackage, linked Introduction save/load and recovery checks. Check-only: no Test ZIP, installer, prerelease or production manifest.
