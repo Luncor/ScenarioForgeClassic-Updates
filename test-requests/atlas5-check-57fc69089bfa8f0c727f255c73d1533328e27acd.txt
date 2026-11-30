@@ -1,0 +1,5 @@
+Isolated Atlas 5 compile and STA safety check request.
+Private repository: Luncor/ScenarioForge
+Private source branch: visual/atlas5-crimson-frames
+Private source SHA: 57fc69089bfa8f0c727f255c73d1533328e27acd
+This is check-only. Do not create a Test ZIP or publish any production artifact.
