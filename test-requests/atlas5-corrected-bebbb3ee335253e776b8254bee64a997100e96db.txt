@@ -1,0 +1,7 @@
+Corrected Scenario Forge isolated Test package build request after updating the sidebar safety-test contract.
+Private repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: bebbb3ee335253e776b8254bee64a997100e96db
+Expected application version: 0.6.15
+Build mode: test only. Publish only the isolated ScenarioForge-Test ZIP prerelease.
+Production installer, production manifest, and production release must remain skipped.
