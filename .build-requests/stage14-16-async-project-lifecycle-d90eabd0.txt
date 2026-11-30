@@ -1,0 +1,14 @@
+Scenario Forge combined Stage 14-16 asynchronous project lifecycle safety check
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source commit: d90eabd023c8d266c921ce179941623319008a25
+
+Requested workflow mode: check only.
+
+Compile the exact private source revision and run the complete isolated Windows STA SafetyChecks suite. Validate:
+- Async UI operation boundaries for successful, faulted and synchronously-throwing operations.
+- Project-open request coalescing, different-project independence, completion/failure cleanup and retry.
+- Project library entry mapping for create/import/folder-registration callers, caller-supplied sort order, exact backup baseline and legacy null timestamps.
+
+Do not create or publish a Test ZIP, installer, production release, production latest.json manifest, or production update. Keep production main and production user data untouched.
