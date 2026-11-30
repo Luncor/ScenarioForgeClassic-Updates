@@ -1,0 +1,15 @@
+Scenario Forge Windows compile and isolated STA check request
+
+Purpose: validate WPF WorkspaceSidebarView interaction coverage and synthetic legacy-image fixture cleanup without generating a Test ZIP or publishing a prerelease.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: 451a5437ed0a51c7a5e88ae735da7aa34af5334e
+
+Scope:
+- Compile the Scenario Forge application and SafetyChecks project with the pinned .NET 10 SDK.
+- Run the complete isolated STA SafetyChecks suite, including the Classic, Codex and Game Hub WorkspaceSidebarView interaction checks.
+- Verify synthetic file-backed legacy Introduction image handles are detached before temporary fixture cleanup.
+- Do not install the optional Rust speech-helper toolchain or build the Turkish speech helper for this check-only run.
+- Do not create a Test ZIP, installer, release, or production update manifest.
+
+This request is CHECK-ONLY. Do not publish any release or package.
