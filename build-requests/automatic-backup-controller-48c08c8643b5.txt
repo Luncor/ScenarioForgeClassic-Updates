@@ -1,0 +1,9 @@
+Scenario Forge development validation request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source commit: 48c08c8643b5f7927cedb22f69ba796d77115290
+
+Requested workflow mode: test-check only.
+
+Run the public Windows x64 Release compile and the full isolated WPF STA SafetyChecks suite, including the automatic project backup controller tests. Do not create a Test ZIP, installer, release, latest.json manifest, or production update.
