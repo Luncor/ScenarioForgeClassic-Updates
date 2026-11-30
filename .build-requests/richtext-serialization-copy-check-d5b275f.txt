@@ -1,0 +1,3 @@
+Scenario Forge RichTextEditor Unicode serialization-copy check, split diagnostic assertions.
+
+Validate the exact-source Windows x64 WPF build and full isolated STA suite. The serialization-copy test separately reports visual EmojiInline removal, ordinary-text bold formatting and bold formatting on replacement Unicode emoji runs; also covers original live-document preservation and nested Paragraph/Section/List/Table traversal. This is check-only: no Test ZIP, installer, prerelease or production manifest.
