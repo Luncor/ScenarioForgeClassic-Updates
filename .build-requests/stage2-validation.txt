@@ -1,5 +1,5 @@
-Purpose: isolated Stage 2 Windows safety validation.
+Purpose: validate Stage 2 plus shared read-only Qwen model resolution in the isolated Test build.
 Source repository: Luncor/ScenarioForge
 Source branch: refactor/main-window-god-class
-Source commit: bf9c66447d0dc96772e607fd38ea31083fd2c159
-Build mode: test only; no production release or manifest update.
+Source commit: 8c1163759497251f10f10590f1668578bf8d05e5
+Build mode: test only; production release and manifest updates are forbidden.
