@@ -1,0 +1,5 @@
+Scenario Forge 0.6.19 combined post-0.6.18 Test package.
+
+This is the single user-facing Test package for the accumulated Stage 19–22 batch: Asset Library search/filter/sort/paging and usage-label snapshot extraction; Task-based Asset Library and Game Hub image-loading boundaries; RichTextEditor linked Introduction failed-save recovery; shared FlowDocument traversal and detached Unicode serialization-copy factory; Unicode emoji candidate detector. Run the exact-source Windows x64 WPF build and full isolated STA SafetyChecks suite. Build and publish only the isolated ScenarioForge-Test ZIP/prerelease. Verify package identity and contents. Explicitly skip the production installer/payload, production SHA-256 manifest and all production releases.
+
+After publication, ask the user for one focused manual pass across Asset Library browsing/image loading, Game Hub artwork, Introduction text+image save/reopen/retry, and single/compound/flag emoji typing/pasting. Do not request repeat Stage 17 workspace-lifetime or Stage 18 transition tests.
