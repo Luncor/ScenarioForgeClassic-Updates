@@ -1,0 +1,2 @@
+Scenario Forge Stage 18 exact-source check-only request.
+Validate the detached-WPF STA transition fixtures, page-transition planner/controller, Windows x64 WPF build and full isolated SafetyChecks suite. Do not produce a Test ZIP or release.
