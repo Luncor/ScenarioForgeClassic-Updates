@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[production-release]')
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[production-release]') || contains(github.event.head_commit.message, '[test-build]')
     name: Build Scenario Forge Windows x64
     runs-on: windows-latest
     timeout-minutes: 90
@@ -76,21 +76,31 @@ jobs:
             $requestedSha = $env:EVENT_SOURCE_SHA
             $checkoutRef = $requestedSha
           } elseif ($env:EVENT_NAME -eq 'push') {
-            # A production request is a commit in this public Updates repository.
-            # The full private source SHA is embedded in the commit message and
-            # validated before the private source is checked out with SOURCE_READ_TOKEN.
-            if ($env:PUBLIC_COMMIT_MESSAGE -notmatch '\[production-release\]') {
-              throw 'Public push builds require an explicit [production-release] marker.'
+            # Public Updates commits may request either a production release or
+            # an isolated test build. Both require an exact private source SHA.
+            # Test requests are pinned to the God Class development branch and
+            # never set publish_release=true.
+            $isProductionRequest = $env:PUBLIC_COMMIT_MESSAGE -match '\[production-release\]'
+            $isTestRequest = $env:PUBLIC_COMMIT_MESSAGE -match '\[test-build\]'
+            if ($isProductionRequest -eq $isTestRequest) {
+              throw 'Public push commits must contain exactly one of [production-release] or [test-build].'
             }
+
             $shaMatch = [regex]::Match($env:PUBLIC_COMMIT_MESSAGE, 'source-sha=([0-9a-fA-F]{40})')
             if (-not $shaMatch.Success) {
-              throw 'The public production request does not contain a full source-sha= commit reference.'
+              throw 'The public build request does not contain a full source-sha= commit reference.'
             }
-            $mode = 'production'
-            $expectedRef = 'main'
             $requestedSha = $shaMatch.Groups[1].Value.ToLowerInvariant()
             $checkoutRef = $requestedSha
-            $publish = 'true'
+
+            if ($isProductionRequest) {
+              $mode = 'production'
+              $expectedRef = 'main'
+              $publish = 'true'
+            } else {
+              $mode = 'test'
+              $expectedRef = 'refactor/main-window-god-class'
+            }
           } else {
             # A manual run on this public repository is test-only. It cannot
             # create a production release or update manifest.
