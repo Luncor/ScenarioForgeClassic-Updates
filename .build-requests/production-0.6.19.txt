@@ -1,0 +1,7 @@
+Production release request
+
+Application version: 0.6.19
+Private repository: Luncor/ScenarioForge
+Source branch: main
+Source commit: 90589edca5cb0fb8c0e55c4d7390228fdbf3d01d
+User validation: combined Scenario Forge TEST 0.6.19 accepted with no issues.
