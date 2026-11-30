@@ -1,0 +1,15 @@
+Scenario Forge 0.6.13 production build request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: main
+Exact private source SHA: 032bca6db19673f6dd47d37bca41ded0e02c97cd
+
+Requested actions:
+- Run the public Windows x64 production build.
+- Run the isolated STA safety checks.
+- Verify the Turkish Ahenk Cep helper, Kokoro voice assets, Vulkan and ONNX native dependencies.
+- Build the existing per-user Inno Setup installer.
+- Create latest.json with the exact installer SHA-256.
+- Publish ScenarioForge-Setup-0.6.13.exe and latest.json to the public v0.6.13 release.
+
+This request file contains only release metadata. No private application source is copied into the public repository.
