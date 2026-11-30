@@ -1,6 +1,11 @@
 name: Scenario Forge - Public Windows x64 Build, Test and Release
 
 on:
+  # Production build requests are committed here, in the public Updates repo.
+  # This avoids spending any private-repository Actions minutes.
+  push:
+    branches:
+      - main
   repository_dispatch:
     types:
       - scenarioforge_build
@@ -22,6 +27,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[production-release]')
     name: Build Scenario Forge Windows x64
     runs-on: windows-latest
     timeout-minutes: 90
@@ -40,6 +46,7 @@ jobs:
           SOURCE_REF: ${{ github.event.client_payload.source_ref }}
           EVENT_SOURCE_SHA: ${{ github.event.client_payload.source_sha }}
           INPUT_SOURCE_REF: ${{ inputs.source_ref }}
+          PUBLIC_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           $ErrorActionPreference = 'Stop'
           $publish = 'false'
@@ -68,6 +75,22 @@ jobs:
 
             $requestedSha = $env:EVENT_SOURCE_SHA
             $checkoutRef = $requestedSha
+          } elseif ($env:EVENT_NAME -eq 'push') {
+            # A production request is a commit in this public Updates repository.
+            # The full private source SHA is embedded in the commit message and
+            # validated before the private source is checked out with SOURCE_READ_TOKEN.
+            if ($env:PUBLIC_COMMIT_MESSAGE -notmatch '\\[production-release\\]') {
+              throw 'Public push builds require an explicit [production-release] marker.'
+            }
+            $shaMatch = [regex]::Match($env:PUBLIC_COMMIT_MESSAGE, 'source-sha=([0-9a-fA-F]{40})')
+            if (-not $shaMatch.Success) {
+              throw 'The public production request does not contain a full source-sha= commit reference.'
+            }
+            $mode = 'production'
+            $expectedRef = 'main'
+            $requestedSha = $shaMatch.Groups[1].Value.ToLowerInvariant()
+            $checkoutRef = $requestedSha
+            $publish = 'true'
           } else {
             # A manual run on this public repository is test-only. It cannot
             # create a production release or update manifest.
