@@ -1,0 +1,3 @@
+Scenario Forge rich-text helper extraction check, diagnostic fixture revision.
+
+Validate Unicode emoji candidate detector edge cases (null/empty, ordinary prose, ZWJ family, flags, BMP pictographs, variation selector/keycap, isolated UTF-16 surrogate halves, non-emoji supplementary scalar), RichTextDocumentUtilities traversal order through Paragraph/Section/List/Table, local dependency-property formatting copy, detached serialization-copy conversion and live-document preservation, full editor RTF/XamlPackage/linked Introduction regression suite, full isolated STA SafetyChecks and Windows x64 WPF compile. Check-only, no Test ZIP/installer/prerelease/production manifest.
