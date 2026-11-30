@@ -1,0 +1,17 @@
+Scenario Forge combined Stage 14-16 development Test package
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source commit: a89a51121d2f42874ac51c58e957bd03dafde82c
+
+Requested workflow mode: isolated Test build only.
+
+Build the Windows x64 application from this exact source revision, run the complete isolated STA SafetyChecks suite, build and verify one portable ScenarioForge-Test ZIP, then publish it as a Test prerelease.
+
+The grouped package includes:
+- Test-profile backup-folder Browse selection, custom backup root resolution and path-isolation checks.
+- Stage 14 asynchronous UI operation boundaries for backup timer, Game Hub music actions, search and ZIP import.
+- Stage 15 in-flight project-open task coordination, duplicate request coalescing, independent project loads and retry safety.
+- Stage 16 shared project-library entry creation for create/import/folder-registration paths, preserving sort order and backup tracking metadata.
+
+Do not create or publish a production installer, production release, production latest.json manifest, or production update. Keep private production main, production user data, existing stable release and previous Test prereleases untouched.
