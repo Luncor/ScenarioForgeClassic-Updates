@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: "Private source branch (test builds are restricted to the God Class development branch)"
+        description: "Test source branch: God Class refactor or isolated Atlas 5 visual branch"
         required: true
         default: "refactor/main-window-god-class"
         type: string
@@ -51,6 +51,10 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $publish = 'false'
           $requestedSha = ''
+          $allowedTestBranches = @(
+            'refactor/main-window-god-class',
+            'visual/atlas5-crimson-frames'
+          )
           if ($env:EVENT_NAME -eq 'repository_dispatch') {
             if ($env:SOURCE_REPOSITORY -ne 'Luncor/ScenarioForge') {
               throw "Unexpected source repository: $($env:SOURCE_REPOSITORY)"
@@ -78,7 +82,8 @@ jobs:
           } elseif ($env:EVENT_NAME -eq 'push') {
             # Public Updates commits may request either a production release or
             # an isolated test build. Both require an exact private source SHA.
-            # Test requests are pinned to the God Class development branch and
+            # Test requests are pinned to an exact private source SHA and may
+            # name one explicitly approved isolated development branch. They
             # never set publish_release=true.
             $isProductionRequest = $env:PUBLIC_COMMIT_MESSAGE -match '\[production-release\]'
             $isTestRequest = $env:PUBLIC_COMMIT_MESSAGE -match '\[test-build\]'
@@ -94,28 +99,41 @@ jobs:
             }
             $requestedSha = $shaMatch.Groups[1].Value.ToLowerInvariant()
             $checkoutRef = $requestedSha
+            $branchMatch = [regex]::Match($env:PUBLIC_COMMIT_MESSAGE, 'source-branch=([A-Za-z0-9._/-]+)')
 
             if ($isProductionRequest) {
+              if ($branchMatch.Success) {
+                throw 'Production requests must not specify a test source-branch.'
+              }
               $mode = 'production'
               $expectedRef = 'main'
               $publish = 'true'
-            } elseif ($isTestRequest) {
-              $mode = 'test'
-              $expectedRef = 'refactor/main-window-god-class'
             } else {
-              # Compile and run the isolated STA safety suite without creating or
-              # publishing a Test ZIP. This keeps development checkpoints cheap.
-              $mode = 'check'
               $expectedRef = 'refactor/main-window-god-class'
+              if ($branchMatch.Success) {
+                $candidateBranch = $branchMatch.Groups[1].Value
+                if ($allowedTestBranches -notcontains $candidateBranch) {
+                  throw "Test builds are not allowed from source branch: $candidateBranch"
+                }
+                $expectedRef = $candidateBranch
+              }
+
+              if ($isTestRequest) {
+                $mode = 'test'
+              } else {
+                # Compile and run the isolated STA safety suite without creating or
+                # publishing a Test ZIP. This keeps development checkpoints cheap.
+                $mode = 'check'
+              }
             }
           } else {
             # A manual run on this public repository is test-only. It cannot
             # create a production release or update manifest.
-            if ($env:INPUT_SOURCE_REF -ne 'refactor/main-window-god-class') {
-              throw "Manual builds are test-only and restricted to refactor/main-window-god-class. Received: $($env:INPUT_SOURCE_REF)"
+            if ($allowedTestBranches -notcontains $env:INPUT_SOURCE_REF) {
+              throw "Manual builds are test-only and restricted to the approved development branches. Received: $($env:INPUT_SOURCE_REF)"
             }
             $mode = 'test'
-            $expectedRef = 'refactor/main-window-god-class'
+            $expectedRef = $env:INPUT_SOURCE_REF
             $checkoutRef = $expectedRef
           }
 
