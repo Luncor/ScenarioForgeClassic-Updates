@@ -1,0 +1,5 @@
+Purpose: isolated Stage 2 Windows safety validation.
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Source commit: b2889f109cefa1e6df9163c03c8f521e6dbc8945
+Build mode: test only; no production release or manifest update.
