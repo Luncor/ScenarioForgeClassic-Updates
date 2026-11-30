@@ -1,0 +1,2 @@
+Check-only Windows x64 and full isolated STA validation after changing the valid Introduction fixture to use the application's live external-XAML serializer.
+No Test ZIP, installer, release, or production manifest.
