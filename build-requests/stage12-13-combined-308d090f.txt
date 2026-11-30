@@ -1,0 +1,11 @@
+Scenario Forge combined development Test package request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source commit: 308d090fb66684ba0ef3b05658752242f0f1553d
+
+Requested workflow mode: test build only.
+
+Build and publish one isolated ScenarioForge-Test ZIP for the combined Stage 12 Asset Library cancellation and Stage 13 automatic project backup controller milestone. Run the full isolated STA SafetyChecks suite and verify package identity/content.
+
+Do not create or publish an installer, production release, production latest.json manifest, or production update. Keep the user's production main branch and production profile/data untouched.
