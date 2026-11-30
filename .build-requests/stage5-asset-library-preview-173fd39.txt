@@ -1,0 +1,14 @@
+Scenario Forge isolated Test build request
+
+Purpose: verify the Asset Library enlarged-image preview fix after user testing found that thumbnails did not open the full-size viewer.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: 173fd3949d1541763252c7947f3c654d563f9503
+
+Scope:
+- Make Asset Library thumbnail clicks open the existing full-size, read-only image viewer.
+- Keep opening read-only; do not modify image files or project references.
+- Add an isolated STA regression check for thumbnail click delegation.
+- Run the complete isolated STA SafetyChecks suite and publish a ScenarioForge-Test prerelease only.
+
+This request is TEST-ONLY. Do not create a production installer or update latest.json.
