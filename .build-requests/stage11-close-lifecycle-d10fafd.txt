@@ -1,0 +1,1 @@
+Check-only Windows x64 compile and full isolated STA validation of deferred workspace resource disposal: closing tabs, preparing project restore, and multi-project application shutdown cancellation/retry. No Test ZIP, installer, release or production manifest.
