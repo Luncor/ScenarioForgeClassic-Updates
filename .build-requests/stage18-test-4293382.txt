@@ -1,0 +1,2 @@
+Scenario Forge Stage 18 grouped Windows x64 Test package request.
+This exact source passed the Stage 18 check-only Windows/STA run. Build one isolated 0.6.18 Test ZIP and publish it as a prerelease only.
