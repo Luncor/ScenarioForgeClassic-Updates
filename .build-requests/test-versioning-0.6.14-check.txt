@@ -1,0 +1,11 @@
+Scenario Forge Test versioning workflow check
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source commit: 28cbf2ce1f0e661c7aea7eb156aeeb1cdaaf1133
+
+Requested workflow mode: check only.
+
+Validate the updated source-version extraction in the public Windows workflow and compile the exact private source version 0.6.14 with the complete isolated Windows STA SafetyChecks suite.
+
+This check must not create a Test ZIP or publish a prerelease. Do not create or publish a production installer, production release, latest.json manifest or production update. Keep private production main and production user data untouched.
