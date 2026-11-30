@@ -1,0 +1,7 @@
+Scenario Forge isolated Test package build request for corrected Atlas 5 integration.
+Private repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source SHA: 8c7f57b181ea8b9f9767d7610e4b18b35db6bab7
+Expected application version: 0.6.15
+Build mode: test only. Publish only the isolated ScenarioForge-Test ZIP prerelease.
+Production installer, production manifest, and production release must remain skipped.
