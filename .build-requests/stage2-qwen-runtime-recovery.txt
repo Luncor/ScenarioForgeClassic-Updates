@@ -1,0 +1,5 @@
+Purpose: isolated Scenario Forge Test build for the Stage 2 Qwen empty-response recovery.
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Private source commit: f19b3fc0bf2cd01373ee459d2cb52d625019386e
+Build mode: test only; do not publish production installer or update manifest.
