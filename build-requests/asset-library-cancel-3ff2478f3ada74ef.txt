@@ -1,0 +1,9 @@
+Scenario Forge development validation request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact source commit: 3ff2478f3ada74efacdf4a2a709b181b6ef3d624
+
+Requested workflow mode: test-check only.
+
+Run the public Windows x64 WPF Release build and the complete isolated STA SafetyChecks suite. Do not create a Test ZIP, installer, release, latest.json manifest, or production update. This request exists only to validate the cancellable Asset Library indexing changes and the Stage 11 acceptance ledger entry.
