@@ -79,7 +79,7 @@ jobs:
             # A production request is a commit in this public Updates repository.
             # The full private source SHA is embedded in the commit message and
             # validated before the private source is checked out with SOURCE_READ_TOKEN.
-            if ($env:PUBLIC_COMMIT_MESSAGE -notmatch '\\[production-release\\]') {
+            if ($env:PUBLIC_COMMIT_MESSAGE -notmatch '\[production-release\]') {
               throw 'Public push builds require an explicit [production-release] marker.'
             }
             $shaMatch = [regex]::Match($env:PUBLIC_COMMIT_MESSAGE, 'source-sha=([0-9a-fA-F]{40})')
