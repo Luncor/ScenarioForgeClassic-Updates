@@ -348,6 +348,17 @@ jobs:
           if (-not (Test-Path -LiteralPath $app)) { throw 'The isolated test executable is missing.' }
           if (-not (Test-Path -LiteralPath $notes)) { throw 'TEST-BUILD-NOTES.txt is missing; this may not be an isolated test package.' }
           if (-not (Test-Path -LiteralPath $launcher)) { throw 'The isolated test launcher is missing.' }
+
+          # This test candidate is the experimental Tiptap prototype. Verify the
+          # local frontend bundle is actually inside the published app payload.
+          $editorRoot = Join-Path $inspection 'App\EditorWeb'
+          $editorIndex = Join-Path $editorRoot 'index.html'
+          $editorScripts = @(Get-ChildItem -LiteralPath (Join-Path $editorRoot 'assets') -Filter '*.js' -File -ErrorAction SilentlyContinue)
+          $editorStyles = @(Get-ChildItem -LiteralPath (Join-Path $editorRoot 'assets') -Filter '*.css' -File -ErrorAction SilentlyContinue)
+          if (-not (Test-Path -LiteralPath $editorIndex)) { throw 'The bundled Tiptap EditorWeb/index.html is missing from the Test package.' }
+          if ($editorScripts.Count -lt 1) { throw 'The bundled Tiptap JavaScript assets are missing from the Test package.' }
+          if ($editorStyles.Count -lt 1) { throw 'The bundled Tiptap CSS assets are missing from the Test package.' }
+
           if (Get-ChildItem -LiteralPath $inspection -Filter 'ScenarioForge-Setup-*.exe' -File -Recurse) {
             throw 'A production installer was found inside the test package. Refusing to publish it.'
           }
