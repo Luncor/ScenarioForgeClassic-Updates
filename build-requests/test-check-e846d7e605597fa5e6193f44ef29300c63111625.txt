@@ -1,0 +1,8 @@
+Scenario Forge private-source validation request
+
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Exact source commit: e846d7e605597fa5e6193f44ef29300c63111625
+Mode: test-check only.
+Validate current Tiptap parity source: offline Hunspell (English/Turkish), incremental block proofing and personal dictionary; Find/Replace including RTF container search, grapheme safety and exact-range replacement; English/Turkish Kokoro/Ahenk Cep narration bridge; offline Sherpa/Whisper dictation bridge with mapped insertion anchor, startup cancellation, microphone session close/flush; local Vite bundle; CoreChecks, ProductionPathChecks and Windows STA SafetyChecks.
+Do not create a Test ZIP, installer, update manifest or production release.
