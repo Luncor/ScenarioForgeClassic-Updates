@@ -1,0 +1,8 @@
+Scenario Forge private-source validation request
+
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Exact source commit: 42c817531e2a99c68c31ba9904e4de56d49d0fa0
+Mode: test-check (compile and automated checks only)
+Expected: Windows x64 / .NET 10 CoreChecks, ProductionPathChecks, STA SafetyChecks, and local Vite/Tiptap bundle build.
+No Test ZIP, installer, update manifest, production release, or main-branch promotion is requested.
