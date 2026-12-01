@@ -10,3 +10,6 @@
 - Required checks: Windows x64/.NET 10 build; CoreChecks; ProductionPathChecks; STA SafetyChecks.
 - Mode: [test-check], no ZIP, installer or release.
 - Production main and user project data must remain untouched.
+
+
+Trigger exact-source Windows check.
