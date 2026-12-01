@@ -291,7 +291,7 @@ jobs:
           # The app's Tiptap window and its WebView2/RtfPipe references exist only
           # in Test builds. Pass the Test property to NuGet restore as a global
           # property for every referenced project, then reuse that restored graph.
-          dotnet restore tests/ScenarioForge.SafetyChecks/ScenarioForge.SafetyChecks.csproj --configuration Release -p:ScenarioForgeTestBuild=true
+          dotnet restore tests/ScenarioForge.SafetyChecks/ScenarioForge.SafetyChecks.csproj -p:Configuration=Release -p:ScenarioForgeTestBuild=true
           if ($LASTEXITCODE -ne 0) { throw "Scenario Forge STA Test dependency restore failed with exit code $LASTEXITCODE." }
           dotnet run --no-restore --project tests/ScenarioForge.SafetyChecks/ScenarioForge.SafetyChecks.csproj --configuration Release -p:ScenarioForgeTestBuild=true
           if ($LASTEXITCODE -ne 0) { throw "Scenario Forge isolated STA safety checks failed with exit code $LASTEXITCODE." }
