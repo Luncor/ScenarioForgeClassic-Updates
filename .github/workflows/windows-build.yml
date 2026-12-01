@@ -258,6 +258,14 @@ jobs:
           dotnet run --project tests/ScenarioForge.CoreChecks/ScenarioForge.CoreChecks.csproj --configuration Release
           if ($LASTEXITCODE -ne 0) { throw "Scenario Forge portable Core checks failed with exit code $LASTEXITCODE." }
 
+      - name: Compile and verify the production AppPaths profile
+        shell: pwsh
+        working-directory: source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet run --project tests/ScenarioForge.ProductionPathChecks/ScenarioForge.ProductionPathChecks.csproj --configuration Release
+          if ($LASTEXITCODE -ne 0) { throw "Scenario Forge production AppPaths checks failed with exit code $LASTEXITCODE." }
+
       - name: Run isolated STA safety checks
         shell: pwsh
         working-directory: source
