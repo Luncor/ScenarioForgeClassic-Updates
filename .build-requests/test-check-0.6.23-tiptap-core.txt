@@ -1,0 +1,7 @@
+Scenario Forge exact-source Test check request
+
+Application version: 0.6.23
+Private repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Source commit: e03587ecd591d0164e438b30db90b57da9173d8c
+Purpose: Compile and execute the Core, ProductionPath and Windows STA checks for the Tiptap prototype before creating a Test ZIP. No release or package requested.
