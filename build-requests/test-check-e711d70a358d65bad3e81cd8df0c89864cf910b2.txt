@@ -1,0 +1,8 @@
+Scenario Forge private-source validation request
+
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Exact source commit: e711d70a358d65bad3e81cd8df0c89864cf910b2
+Mode: test-check only.
+Validate Tiptap Find/Replace and the TTS bridge to the existing English Kokoro / Turkish Ahenk Cep SpeechPlaybackDialog. Ensure WPF/JS compile, local Vite bundle, CoreChecks, ProductionPathChecks and Windows STA SafetyChecks.
+No Test ZIP, installer, update manifest or production release.
