@@ -1,0 +1,8 @@
+Scenario Forge exact-source Test check request — WPF enum qualification
+
+Application version: 0.6.23
+Private repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Source commit: bfbc96266df9615f99107bc96c911254c0b1030b
+Purpose: Re-run Core, ProductionPath and Windows STA checks after fully qualifying System.Windows.VerticalAlignment in the experimental Tiptap window. Test-only package dependencies are restored during STA checks.
+No package or release requested.
