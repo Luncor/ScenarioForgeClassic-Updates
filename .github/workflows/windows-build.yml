@@ -234,6 +234,8 @@ jobs:
           $ErrorActionPreference = 'Stop'
           npm install --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { throw "Tiptap dependency installation failed with exit code $LASTEXITCODE." }
+          npm test
+          if ($LASTEXITCODE -ne 0) { throw "Tiptap text-metrics unit tests failed with exit code $LASTEXITCODE." }
           npm run build
           if ($LASTEXITCODE -ne 0) { throw "Offline Tiptap editor bundle failed with exit code $LASTEXITCODE." }
 
