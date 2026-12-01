@@ -220,6 +220,23 @@ jobs:
           "app_version=$appVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "Source application version: $appVersion"
 
+      - name: Set up Node.js for the offline Tiptap editor
+        if: steps.source.outputs.build_mode == 'test'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Build the bundled offline Tiptap editor
+        if: steps.source.outputs.build_mode == 'test'
+        shell: pwsh
+        working-directory: source/editor-web
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npm install --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw "Tiptap dependency installation failed with exit code $LASTEXITCODE." }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw "Offline Tiptap editor bundle failed with exit code $LASTEXITCODE." }
+
       - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
