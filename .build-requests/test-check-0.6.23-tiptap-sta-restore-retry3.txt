@@ -1,0 +1,8 @@
+Scenario Forge exact-source Test check request — fix STA restore Configuration argument
+
+Application version: 0.6.23
+Private repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Source commit: 0af7a19db7606c6c346dc408c2e03f274aa1f7db
+Purpose: Re-run Core, ProductionPath and Windows STA checks after changing dotnet restore to use -p:Configuration=Release and -p:ScenarioForgeTestBuild=true, ensuring Test-only WebView2/RtfPipe packages restore in the STA dependency graph.
+No package or release requested.
