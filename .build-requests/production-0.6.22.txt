@@ -1,0 +1,7 @@
+Production release request
+
+Application version: 0.6.22
+Private repository: Luncor/ScenarioForge
+Source branch: main
+Source commit: 0d8d014f473af3f9fe0154679da3aa96c6ffb5f7
+User validation: 0.6.22 tested; no program-breaking bug found. The remaining rich-text formatting issue is acknowledged and deferred because the editor is planned for replacement. This release contains the Core and MainWindow God Class refactors and the accepted bug fixes.
