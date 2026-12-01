@@ -1,0 +1,8 @@
+Scenario Forge private-source validation request
+
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Exact source commit: 3be8c30597386fec6e530d174863ba3f15eb54d7
+Mode: test-check only.
+Validate Tiptap Find/Replace frontend: local Vite build, ProseMirror search decorations, next/previous navigation, exact-range and uniform-format replacement guard, Replace All validation/confirmation, grapheme-boundary protection, search scan caps; also validate the Hunspell bridge, CoreChecks, ProductionPathChecks and Windows STA SafetyChecks.
+Do not create a Test ZIP, installer, update manifest or production release.
