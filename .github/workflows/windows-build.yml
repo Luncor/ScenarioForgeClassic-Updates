@@ -370,6 +370,7 @@ jobs:
           Write-Host 'Verified isolated Scenario Forge Test package.'
           Write-Host "Version: $version"
           Write-Host 'Separate ScenarioForge-Test profile and project root are enforced by the test build.'
+          Write-Host "Bundled Tiptap editor verified: JS=$($editorScripts.Count), CSS=$($editorStyles.Count)."
           Write-Host 'No installer or production update manifest is included.'
 
       - name: Publish isolated Scenario Forge Test prerelease
