@@ -250,6 +250,14 @@ jobs:
           Write-Host "Selected SDK: $sdk"
           if (-not $sdk.StartsWith('10.')) { throw "Expected .NET 10 SDK from global.json, got $sdk." }
 
+      - name: Run portable WPF-free Core checks
+        shell: pwsh
+        working-directory: source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet run --project tests/ScenarioForge.CoreChecks/ScenarioForge.CoreChecks.csproj --configuration Release
+          if ($LASTEXITCODE -ne 0) { throw "Scenario Forge portable Core checks failed with exit code $LASTEXITCODE." }
+
       - name: Run isolated STA safety checks
         shell: pwsh
         working-directory: source
