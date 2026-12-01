@@ -1,0 +1,8 @@
+Scenario Forge isolated Test build request
+
+Application version: 0.6.23
+Private repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Source commit: 2195fe4ee5287f2dd826132b5cf67e95394259ad
+Purpose: Build the existing Test program from the accepted 0.6.22 baseline plus the experimental Tiptap editor prototype. This is a Test-only ZIP using the existing ScenarioForge-Test profile. No production installer, update manifest or stable release.
+Automated validation: CoreChecks 273 PASS, ProductionPathChecks 6 PASS, Windows STA SafetyChecks 839 PASS, 0 FAIL.
