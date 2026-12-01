@@ -1,0 +1,8 @@
+Scenario Forge private-source validation request
+
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Exact source commit: 29b7b6d9ad2c2777a0ea019d6e9464eaca296aa8
+Mode: test-check only.
+Validate the Tiptap document-session message isolation, revision-safe save bridge, shared Test WebView2 environment, WPF/Core projects and local Vite bundle.
+Do not create a Test ZIP, installer, update manifest or production release.
