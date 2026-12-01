@@ -366,14 +366,15 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: scenarioforge-test-${{ steps.source_version.outputs.app_version }}-run-${{ github.run_id }}
-          name: Scenario Forge TEST ${{ steps.source_version.outputs.app_version }} — God Class — Run #${{ github.run_number }}
+          name: Scenario Forge TEST ${{ steps.source_version.outputs.app_version }} — Tiptap Editor Prototype — Run #${{ github.run_number }}
           body: |
             **TEST BUILD ONLY — NOT A PRODUCTION RELEASE**
 
-            This portable ZIP is built from the private God Class development branch.
-            It runs under the separate ScenarioForge-Test profile and project root.
-            The production updater is disabled. It does not contain an installer or
-            a production latest.json manifest and cannot become the public latest release.
+            This portable ZIP is built from the existing private Test branch, reset to the accepted 0.6.22 source baseline and extended with the experimental Tiptap editor.
+            It runs under the same isolated ScenarioForge-Test profile and project root as earlier Test packages.
+            The Tiptap window uses the installed Microsoft Edge WebView2 Evergreen Runtime and locally bundled editor assets.
+            Legacy RTF/plain-text files remain unchanged; the first import pass refuses unsupported images, tables and Introduction content.
+            The production updater is disabled. This package contains no production installer or update manifest and cannot become the public latest release.
 
             Private source commit: ${{ steps.revision.outputs.source_sha }}
           files: source/dist/ScenarioForge-Test-${{ steps.source_version.outputs.app_version }}.zip
