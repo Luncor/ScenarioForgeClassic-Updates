@@ -1,0 +1,26 @@
+# Scenario Forge focused rich-text formatting fix — 0.6.22 Test build
+
+- Private source repository: Luncor/ScenarioForge
+- Source branch: refactor/main-window-god-class
+- Exact source SHA: 2eef12a64c6f4fb2bcf8e2b56135e27c7b4ab6d9
+- Application source version: 0.6.22
+- Purpose: package the fix for the sole issue found during the user's 0.6.21 grouped Windows acceptance. Character formatting selected in the rich-text toolbar must remain active at the current typing caret after mouse/focus changes, including foreground colour, font size, bold, italic, underline and other character properties. Existing text formatting must remain unchanged.
+- Focused Windows regression tests exercise the actual WPF TextInput event path and verify:
+  - The chosen white foreground, 60 pt size, bold and italic formats survive moving the caret into a differently formatted existing run.
+  - Text typed at that caret receives the selected formats.
+  - Both neighbouring pre-existing text runs retain their original colour, size and styles.
+  - A 60 pt selection in a blank document remains 60 pt when text is typed, rather than reverting to 14.
+- Exact-source check-only workflow [46585536843](https://github.com/Luncor/ScenarioForge-Updates/actions/runs/46585536843) passed:
+  - ScenarioForge.CoreChecks: 257 PASS, 0 FAIL.
+  - ScenarioForge.ProductionPathChecks: 6 PASS, 0 FAIL.
+  - Windows STA SafetyChecks: 833 PASS, 0 FAIL.
+  - Total: 1,096 PASS, 0 FAIL.
+- Required Test build workflow:
+  - Build WPF application and test dependencies on Windows x64 / .NET 10.
+  - Repeat CoreChecks, ProductionPathChecks and Windows STA SafetyChecks for this exact source SHA.
+  - Build one isolated ScenarioForge-Test-0.6.22.zip only after every check passes.
+  - Verify the isolated executable version, Test notes/launcher, Test profile and absence of any production installer or update manifest.
+  - Publish one isolated Test prerelease.
+- Expected workflow mode: Test build only. No production publish.
+- Explicit exclusions: no production installer, no production update manifest, no production release, no modification of private production main, and no access to user project data.
+- User has already completed the broader 0.6.21 acceptance. After this package, request only a focused manual recheck of rich-text typing colour/size/bold/italic and save/reopen persistence. No unrelated broad retest is needed.
