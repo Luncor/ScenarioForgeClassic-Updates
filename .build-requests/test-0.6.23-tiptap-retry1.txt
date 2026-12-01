@@ -1,0 +1,8 @@
+Scenario Forge Test build request — dependency alignment retry
+
+Application version: 0.6.23
+Private repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Source commit: 1f76aa006a8d9f37642217e94cdf075c6034dcc7
+Purpose: Retry the isolated Test-only Tiptap prototype after aligning all six Tiptap packages to the published 3.35.0 version. No production installer, manifest or release.
+Previous attempt: npm dependency conflict between @tiptap/core 3.35.1 and @tiptap/extension-text-style 3.35.0; no application build was attempted.
