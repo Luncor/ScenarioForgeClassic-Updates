@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: "Test source branch: Tiptap editor, God Class refactor or isolated Atlas 5 visual branch"
+        description: "Test source branch: God Class refactor or isolated Atlas 5 visual branch"
         required: true
-        default: "feature/webview2-tiptap-editor"
+        default: "refactor/main-window-god-class"
         type: string
 
 permissions:
@@ -52,7 +52,6 @@ jobs:
           $publish = 'false'
           $requestedSha = ''
           $allowedTestBranches = @(
-            'feature/webview2-tiptap-editor',
             'refactor/main-window-god-class',
             'visual/atlas5-crimson-frames'
           )
