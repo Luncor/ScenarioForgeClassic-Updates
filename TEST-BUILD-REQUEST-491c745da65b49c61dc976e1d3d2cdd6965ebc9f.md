@@ -1,0 +1,22 @@
+# Scenario Forge focused formatting regression Test build request — 0.6.22
+
+- Private source repository: Luncor/ScenarioForge
+- Source branch: refactor/main-window-god-class
+- Exact source SHA: 491c745da65b49c61dc976e1d3d2cdd6965ebc9f
+- Application source version: 0.6.22
+- Purpose: correct the sole user-reported 0.6.21 acceptance issue: selected rich-text character formatting (foreground colour, font size, bold, italic and related character properties) must survive caret repositioning and control the next typed text.
+- Added Windows STA regression coverage:
+  - Apply a distinct colour, 60 pt, bold and italic formatting at one run.
+  - Move the caret into an existing differently formatted run and verify the chosen insertion format is restored.
+  - Type text and verify it receives the chosen formatting while both neighbouring existing runs remain unchanged.
+  - Apply 60 pt in a blank editor and verify subsequent text remains 60 pt rather than reverting to 14.
+- Required workflow checks:
+  - Build the WPF application and test dependencies.
+  - Run ScenarioForge.CoreChecks.
+  - Run ScenarioForge.ProductionPathChecks.
+  - Run Windows STA ScenarioForge.SafetyChecks, including the new typing-formatting regressions.
+  - Build one isolated ScenarioForge-Test-0.6.22.zip only after all checks pass.
+  - Verify the isolated executable, Test profile notes/launcher and absence of any production installer.
+- Expected mode: Test build. Publish one isolated prerelease only after successful checks.
+- Explicit exclusions: no production installer, no production update manifest, no production release, no changes to private repository main, and no access to user project data.
+- This is a focused correction package; after automated validation, the user's only follow-up manual check should be the rich-text formatting/typing behavior described above. The earlier 0.6.21 package remains historical for traceability.
