@@ -221,13 +221,13 @@ jobs:
           Write-Host "Source application version: $appVersion"
 
       - name: Set up Node.js for the offline Tiptap editor
-        if: steps.source.outputs.build_mode == 'test'
+        if: steps.source.outputs.build_mode != 'production'
         uses: actions/setup-node@v4
         with:
           node-version: 24
 
       - name: Build the bundled offline Tiptap editor
-        if: steps.source.outputs.build_mode == 'test'
+        if: steps.source.outputs.build_mode != 'production'
         shell: pwsh
         working-directory: source/editor-web
         run: |
