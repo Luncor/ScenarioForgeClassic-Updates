@@ -1,0 +1,8 @@
+Scenario Forge private-source validation request
+
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Exact source commit: 5bfb12a22e809e6507b278d06729d29d74aaeaa1
+Mode: test-check only.
+Validate incremental Tiptap Hunspell text-block snapshots and ProseMirror decorations, host bridge and cancellation, WPF-independent spell rules, bundled English dictionary checks/suggestions, personal dictionary update route, Vite build, CoreChecks, ProductionPathChecks and Windows STA SafetyChecks.
+Do not create a Test ZIP, installer, update manifest or production release.
