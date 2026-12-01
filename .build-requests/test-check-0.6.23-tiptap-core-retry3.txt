@@ -1,0 +1,7 @@
+Scenario Forge exact-source Test check request — direct JSON node assertions
+
+Application version: 0.6.23
+Private repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Source commit: 93e65d4659c843314c97952a1ad82c58307c40ab
+Purpose: Verify Tiptap envelope content via direct ProseMirror JSON node access for bold and Unicode text. Run Core, ProductionPath and Windows STA checks only. No package/release requested.
