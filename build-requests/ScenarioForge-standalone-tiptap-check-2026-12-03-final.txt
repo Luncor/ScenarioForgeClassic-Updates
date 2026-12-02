@@ -1,0 +1,16 @@
+Automated check-only request — standalone Tiptap and readable backup validation.
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/tiptap-native-document-source-2026-12-03
+Exact source SHA: c4571e08a53d47273780e943c2a138445da8bcaa
+Mode: [test-check]
+
+Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+
+Acceptance focus:
+- Tiptap version 2 is self-contained and contains no legacy source fingerprint.
+- Existing version 1 Tiptap documents open while ignoring their sourceFormat/sourceFingerprint.
+- Runtime editor, global search, project comparison and Game Hub statistics read scenario/card/note content from Tiptap only.
+- Card, note and scenario saves refresh one-way readable text projections from Tiptap.
+- Project ZIP backup includes Readable/INDEX.txt and UTF-8 Notepad-readable TXT exports from current Tiptap content.
+- Backup-only compatibility preserves the plain-text view of records with no Tiptap document without reintroducing any editor fallback.
