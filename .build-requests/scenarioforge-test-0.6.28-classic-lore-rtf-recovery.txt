@@ -1,0 +1,6 @@
+Isolated Test ZIP request for Scenario Forge 0.6.28.
+Fixes: finite Classic Lore Tiptap viewport; whitespace-safe legacy RTF verification; verified plain-text recovery view while retaining original RTF; compact status/integrity UI; explicit ProseMirror contenteditable styling.
+Exact private source: Luncor/ScenarioForge@9e3d21321433bb4c6ae1516e70f484fd1701580d
+Branch: refactor/main-window-god-class
+Version: 0.6.28
+Keep stable production main (0.6.22) untouched. Do not publish installer, production update manifest or production release.
