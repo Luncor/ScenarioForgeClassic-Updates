@@ -53,7 +53,8 @@ jobs:
           $requestedSha = ''
           $allowedTestBranches = @(
             'refactor/main-window-god-class',
-            'visual/atlas5-crimson-frames'
+            'visual/atlas5-crimson-frames',
+            'fix/0.6.29-tiptap-viewport-bridge'
           )
           if ($env:EVENT_NAME -eq 'repository_dispatch') {
             if ($env:SOURCE_REPOSITORY -ne 'Luncor/ScenarioForge') {
@@ -68,11 +69,11 @@ jobs:
               $expectedRef = 'main'
               $publish = 'true'
             } elseif ($env:EVENT_ACTION -eq 'scenarioforge_test_build') {
-              if ($env:SOURCE_REF -ne 'refactor/main-window-god-class') {
-                throw "God Class test builds are restricted to refactor/main-window-god-class. Received: $($env:SOURCE_REF)"
+              if (@('refactor/main-window-god-class', 'visual/atlas5-crimson-frames', 'fix/0.6.29-tiptap-viewport-bridge') -notcontains $env:SOURCE_REF) {
+                throw "Test builds are restricted to approved private test branches. Received: $($env:SOURCE_REF)"
               }
               $mode = 'test'
-              $expectedRef = 'refactor/main-window-god-class'
+              $expectedRef = $env:SOURCE_REF
             } else {
               throw "Unsupported repository_dispatch event: $($env:EVENT_ACTION)"
             }
@@ -385,15 +386,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: scenarioforge-test-${{ steps.source_version.outputs.app_version }}-run-${{ github.run_id }}
-          name: Scenario Forge TEST ${{ steps.source_version.outputs.app_version }} — Tiptap Editor Prototype — Run #${{ github.run_number }}
+          name: Scenario Forge TEST ${{ steps.source_version.outputs.app_version }} — Tiptap Editor Usability Fixes — Run #${{ github.run_number }}
           body: |
             **TEST BUILD ONLY — NOT A PRODUCTION RELEASE**
 
-            This portable ZIP is built from the existing private Test branch, reset to the accepted 0.6.22 source baseline and extended with the experimental Tiptap editor.
-            It runs under the same isolated ScenarioForge-Test profile and project root as earlier Test packages.
-            The Tiptap window uses the installed Microsoft Edge WebView2 Evergreen Runtime and locally bundled editor assets.
-            Legacy RTF/plain-text files remain unchanged; the first import pass refuses unsupported images, tables and Introduction content.
-            The production updater is disabled. This package contains no production installer or update manifest and cannot become the public latest release.
+            This portable ZIP is built from the exact private development source revision shown below.
+            It includes Tiptap editor usability fixes for Lore-card writing space, page scrolling, toolbar wrapping, visible text-area background, compact routine status messages and safer legacy-text synchronization.
+            Introduction XAML alignment handling is more tolerant; existing legacy RTF, plain-text, XAML and image sources remain preserved.
+            It runs under the isolated ScenarioForge-Test profile and project root. The production updater is disabled; this package contains no production installer or update manifest and cannot become the public latest release.
 
             Private source commit: ${{ steps.revision.outputs.source_sha }}
           files: source/dist/ScenarioForge-Test-${{ steps.source_version.outputs.app_version }}.zip
