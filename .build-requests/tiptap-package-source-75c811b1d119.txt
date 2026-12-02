@@ -1,0 +1,10 @@
+Scenario Forge exact-source check-only verification
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source SHA: 75c811b1d119b0734dcb8d8553fbb21591b4eb04
+Mode: check only
+
+Compile the reusable Tiptap workspace, Introduction linked-XAML source identity, legacy XamlPackage migration and image extraction. Run all Node/Core/ProductionPath/isolated STA/Windows application checks.
+
+No Test ZIP, installer, prerelease, release, update manifest or production package.
