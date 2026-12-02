@@ -1,0 +1,16 @@
+Scenario Forge exact-source Windows check-only verification
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source SHA: c0c7a0608544dc2a6b0716233a2e02561d535e91
+Mode: check only
+
+Verify:
+- the embedded Tiptap control closes only its owner window after microphone shutdown;
+- the normal workspace routes all editing through Tiptap;
+- the old RichTextEditor implementation and its Introduction recovery bridge are absent;
+- existing XamlPackage/XAML stores remain readable;
+- Introduction XAML and XamlPackage migration tests;
+- Node bundle/tests, Core, ProductionPath, isolated STA and normal Windows x64 app build.
+
+No Test ZIP, installer, prerelease, release, update manifest or production package.
