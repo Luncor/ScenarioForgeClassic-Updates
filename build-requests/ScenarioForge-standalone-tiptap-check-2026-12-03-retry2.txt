@@ -1,0 +1,10 @@
+Automated check-only request — update the runtime conversion-boundary test to the Tiptap-only editor API.
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/tiptap-native-document-source-2026-12-03
+Exact source SHA: d35162e0b59b8225736bbe955ed13fb2ccee65ca
+Mode: [test-check]
+
+Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+
+The previous check passed the offline editor bundle, CoreChecks and production AppPaths checks. Its only failure was an outdated STA assertion expecting the removed legacyIntroductionMarkup parameter and passing the former 15-argument constructor signature. The assertion and constructor fixture now match the Tiptap-only LoadDocument/constructor API.
