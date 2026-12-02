@@ -1,0 +1,16 @@
+Automated exact-source check for Scenario Forge 0.6.34 editor save/reopen and toolbar fixes.
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/0.6.34-editor-save-voice-popup-behavior
+Exact source SHA: 39f6e91e474ec7c20aaf34c306df7002adfd2c50
+Mode: [test-check]
+
+Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+
+Validate:
+- A valid converter-bound Tiptap sidecar is the authoritative current content even when its edited text differs from the original pre-conversion projection.
+- Runtime editor startup does not deserialize or compare old RTF text.
+- Source-fingerprint mismatch recovery uses only preserved plain text / Introduction XAML and remains fail-closed when it cannot verify content.
+- Final editor snapshot is verified before Lore-card navigation; failed snapshot keeps the current card open.
+- Hunspell superseded revisions recover instead of remaining in Checking.
+- Toolbar outside-click dismissal, compact context menu, neutral Speak button, Read dropdown positioning, Dictate feedback and font-size selection retention.
