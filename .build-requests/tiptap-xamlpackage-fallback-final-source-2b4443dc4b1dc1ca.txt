@@ -1,14 +1,12 @@
 Scenario Forge exact-source Windows x64 validation — check only
 
-Private source repository: Luncor/ScenarioForge
-Branch: refactor/main-window-god-class
-Exact source SHA: 2b4443dc4b1dc1ca14e8c6f893865c3ce1b7edea
-Mode: check only
-
-This is the first validation request for the exact current source after adding the Introduction source resolver and embedded XamlPackage fallback.
+private source repository: Luncor/ScenarioForge
+source-branch=refactor/main-window-god-class
+source-sha=2b4443dc4b1dc1ca14e8c6f893865c3ce1b7edea
+mode: check only
 
 Verify:
-- ordinary production TiptapEditorControl build with no old RichTextEditor source/helpers;
+- production TiptapEditorControl build with no old RichTextEditor source/helpers;
 - WebView2 and RtfPipe dependencies plus offline EditorWeb assets;
 - local Hunspell + settings-backed personal dictionary;
 - Tiptap plain text/RTF import and schema validation;
