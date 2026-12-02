@@ -1,0 +1,1 @@
+Isolated Scenario Forge Test 0.6.31 build. Includes explicit Tiptap editable-state synchronization, WPF WebView2 keyboard focus restoration on editor click, and input readiness diagnostics. Core, WPF compile and STA checks passed on the same source before the version bump.
