@@ -1,0 +1,5 @@
+Isolated Test ZIP request for Tiptap workspace integration and legacy import fixes.
+Private source: Luncor/ScenarioForge@285612068ccdac648838c22d93b3d85488a7062d
+Branch: refactor/main-window-god-class
+Version: 0.6.25
+Stable production main must remain untouched.
