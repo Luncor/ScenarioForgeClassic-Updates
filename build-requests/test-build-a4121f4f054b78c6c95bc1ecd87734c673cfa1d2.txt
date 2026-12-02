@@ -1,0 +1,1 @@
+Isolated Scenario Forge Test 0.6.32 build. Includes the WebView2CompositionControl focus-loss fix by making the Game Hub Lore ancestor ScrollViewer non-focusable, explicit WebView2 keyboard focus handling, toolbar/editor pointer diagnostics, and the spell-check Settings tooltip. Core, WPF compile and STA checks passed on this exact source.
