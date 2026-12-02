@@ -1,0 +1,8 @@
+Scenario Forge 0.6.36 isolated Test build request.
+Private source repository: Luncor/ScenarioForge
+Private source branch: fix/tiptap-native-document-source-2026-12-03
+Private source SHA: e58ba6ec343af3cbe20cbd43444772422d280028
+
+Changes: scenario-document ScrollViewer no longer accepts keyboard focus/tab stop; Introduction has an image picker which copies the selected image into the project asset library and inserts a Tiptap scenarioImage node.
+Required validations: offline Tiptap build/tests, CoreChecks, ProductionPathChecks, STA safety checks, isolated Test ZIP identity and content checks.
+Production build and production update manifest must remain skipped.
