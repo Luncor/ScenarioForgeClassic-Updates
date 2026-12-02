@@ -1,0 +1,4 @@
+Check-only Windows validation for the Tiptap bridge/viewport/legacy-import fixes after the WPF alignment compile correction.
+Private source: Luncor/ScenarioForge@4d484786124dfd74e57bb30f95da0c83fb37af44
+Branch: refactor/main-window-god-class
+Version remains 0.6.25. Do not build/publish a package, installer, manifest or production release.
