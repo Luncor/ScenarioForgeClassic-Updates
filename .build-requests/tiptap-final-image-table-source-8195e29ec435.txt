@@ -1,0 +1,17 @@
+Scenario Forge exact-source Windows check-only verification
+
+Private source repository: Luncor/ScenarioForge
+Private branch: refactor/main-window-god-class
+Exact source SHA: 8195e29ec435e814dd1bb75d906e1392ae0624c2
+Mode: check only
+
+Full Tiptap migration and safety validation:
+- legacy RichTextEditor source and obsolete helper files absent; no C# references remain;
+- all Lore card, note and scenario body editing uses the one reusable Tiptap control;
+- normal application build includes offline EditorWeb/Node assets;
+- image and table XAML nodes, including image size/stretch/baseline and cell layout, pass the strict Tiptap save envelope;
+- linked Introduction XAML/XamlPackage migration preserves source identity and original files;
+- actual XamlPackage image migration safety test;
+- all Node, Core, ProductionPath, isolated STA, normal app and test app builds.
+
+Do not create any Test ZIP, installer, prerelease, update manifest, or release.
