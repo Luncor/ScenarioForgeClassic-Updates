@@ -1,0 +1,16 @@
+Automated check-only request for Scenario Forge 0.6.34 editor-save and speech controls.
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/0.6.34-editor-save-voice-popup-behavior
+Exact source SHA: 993f6794ec98b997e472133d8992d7347539df05
+Mode: [test-check]
+
+Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+
+Validate:
+- Explicitly flush and verify the live Tiptap JSON/revision before Lore card save/navigation. A failed/timed-out snapshot must keep the current card open.
+- Recover valid latest snapshots when an earlier background changed notification advanced the revision gate but failed conversion.
+- Prevent autosave timer reentrancy during the nested dispatcher snapshot handshake.
+- Send and handle Hunspell superseded-revision responses so Checking cannot remain stuck.
+- Fix Speak and Dictate request feedback/revision handling.
+- Add anchored Read language selection, outside-click popup dismissal, compact owned context menu, neutral Speak appearance and preserved font-size selection.
