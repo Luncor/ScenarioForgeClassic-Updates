@@ -221,6 +221,43 @@ jobs:
           "app_version=$appVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "Source application version: $appVersion"
 
+      - name: Reassemble and test standalone Tiptap project converter
+        if: steps.source.outputs.build_mode != 'production'
+        shell: pwsh
+        working-directory: source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $partsPath = Join-Path (Get-Location) 'tools/ScenarioForge-Tiptap-Converter-1.1.0/base64'
+          if (-not (Test-Path -LiteralPath $partsPath -PathType Container)) {
+            throw 'The standalone Tiptap converter payload is missing.'
+          }
+          $parts = @(Get-ChildItem -LiteralPath $partsPath -Filter '*.txt' -File | Sort-Object Name)
+          if ($parts.Count -ne 12) {
+            throw "The standalone Tiptap converter requires exactly 12 payload parts; found $($parts.Count)."
+          }
+          $builder = [System.Text.StringBuilder]::new()
+          foreach ($part in $parts) {
+            [void]$builder.Append([System.IO.File]::ReadAllText($part.FullName))
+          }
+          $zipBytes = [Convert]::FromBase64String($builder.ToString())
+          $zipPath = Join-Path $env:RUNNER_TEMP 'ScenarioForge-Tiptap-Converter-1.1.0.zip'
+          [System.IO.File]::WriteAllBytes($zipPath, $zipBytes)
+          $actualHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expectedHash = '8e82931d970f9a11319f188514e8246a9baef18b001c5fedd4e40806dcf21890'
+          if ($actualHash -ne $expectedHash) {
+            throw "Reassembled converter ZIP hash mismatch. Expected $expectedHash, got $actualHash."
+          }
+          $extractPath = Join-Path $env:RUNNER_TEMP 'ScenarioForge-Tiptap-Converter-1.1.0'
+          Expand-Archive -LiteralPath $zipPath -DestinationPath $extractPath -Force
+          $testScript = Join-Path $extractPath 'ScenarioForge-Tiptap-Converter/Test-Converter.ps1'
+          if (-not (Test-Path -LiteralPath $testScript -PathType Leaf)) {
+            throw 'The standalone Tiptap converter test script is missing from the ZIP.'
+          }
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $testScript
+          if ($LASTEXITCODE -ne 0) {
+            throw "Standalone Tiptap converter tests failed with exit code $LASTEXITCODE."
+          }
+
       - name: Set up Node.js for the offline Tiptap editor
         if: steps.source.outputs.build_mode != 'production'
         uses: actions/setup-node@v4
