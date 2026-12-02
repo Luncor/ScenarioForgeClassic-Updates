@@ -1,0 +1,5 @@
+Scenario Forge 0.6.38 isolated check-only build request.
+Private source: Luncor/ScenarioForge
+Source branch: fix/tiptap-native-document-source-2026-12-03
+Source SHA: 262d5f7e6c77d5ea6239b22114f1e43ac10725fa
+No Test ZIP or production package should be created by this request.
