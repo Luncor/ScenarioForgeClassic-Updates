@@ -1,0 +1,11 @@
+Scenario Forge check-only build request
+
+Private source: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: 7702622490c81355815c95601913ee8ba96deb97
+Mode: check only
+
+Purpose:
+Run Node tests/build and all Windows .NET check suites for the Tiptap text projection, export, and search changes. This source includes the corrected escaped paragraph separator test fixture.
+
+Do not create a Test ZIP, installer, release, update manifest, or production package.
