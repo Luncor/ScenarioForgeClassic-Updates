@@ -1,0 +1,5 @@
+Check-only Windows validation for the Tiptap bridge/viewport/legacy-import fixes.
+Private source: Luncor/ScenarioForge@f28c3f30a86c2d7448b8365e50ac9a6f9bc593a0
+Branch: refactor/main-window-god-class
+Application version remains 0.6.25 for this check-only run.
+No ZIP, installer, update manifest, prerelease or production release.
