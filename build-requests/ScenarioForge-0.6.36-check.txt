@@ -2,7 +2,7 @@ Scenario Forge isolated Windows image tooling check request
 Version: 0.6.36
 Source repository: Luncor/ScenarioForge
 Source branch: feature/0.6.36-tiptap-introduction-images
-Source commit: 8f63b5aae9f543a7966d42efc59f30802abcad5b
+Source commit: 68c611dcde4205b2d12dccccccefa435e396ea5a
 Mode: check-only
 Production release: forbidden
 Test ZIP publication: skipped
