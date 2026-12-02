@@ -1,0 +1,1 @@
+Retry Windows Core, WPF compile and STA checks for the 0.6.32 WebView2 focus fix after correcting the Lore scroll helper class closure.
