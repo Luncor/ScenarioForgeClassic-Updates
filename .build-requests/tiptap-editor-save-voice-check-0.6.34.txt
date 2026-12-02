@@ -2,7 +2,7 @@ Automated check-only request for Scenario Forge 0.6.34 editor-save, popup and sp
 
 Private source repository: Luncor/ScenarioForge
 Source branch: fix/0.6.34-editor-save-voice-popup-behavior
-Exact source SHA: db5ee4ff4dcf631d461a704765ac6411a8f8b300
+Exact source SHA: 3b1c897cc1c2fec1fc4094afb98f19228bbf01e9
 Mode: [test-check]
 
 Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
@@ -15,4 +15,5 @@ Validate:
 - Fix Speak/Dictate request feedback and revision handling, open speech playback outside the WebView2 message callback and acknowledge when the player window appears.
 - Selecting English/Turkish from Read starts narration in that language; Speak remains available as a second way to open the player.
 - Add anchored Read language selection, outside-click popup dismissal, compact editor-owned context menu, neutral Speak appearance and preserved font-size selection.
-- Keep runtime legacy RTF conversion disabled; verify the converter-bound Tiptap JSON is the authoritative editable copy and original RTF recovery data is not changed.
+- Keep runtime legacy RTF conversion disabled; verify converter-bound Tiptap JSON is authoritative and original RTF recovery data remains untouched.
+- Keep Dictate's setup state visible during potentially long first-run offline model downloads; do not clear the request while the native model-loading task can still activate the microphone later.
