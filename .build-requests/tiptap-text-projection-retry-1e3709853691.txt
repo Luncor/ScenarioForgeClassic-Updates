@@ -1,0 +1,14 @@
+Scenario Forge test-only verification request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source SHA: 1e3709853691184826d138ac43101a76d7d36a72
+Build mode: check only
+
+Purpose:
+- Verify verified Tiptap text projections for Lore cards, notes and scenario sections.
+- Verify search and export use the current Tiptap document.
+- Verify legacy text and RTF recovery content remains unchanged.
+- Run Node editor tests/build and the full Windows .NET check suites.
+
+No Test ZIP, installer, release, update manifest or production package may be created.
