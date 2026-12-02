@@ -1,0 +1,10 @@
+Scenario Forge check-only verification
+
+Private source repository: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: 4c7270a57822479bf4fb3cc858df36745818c536
+Build mode: check only
+
+Verify the reusable Tiptap UserControl extraction, live document snapshot bridge, Node editor bundle, and complete Windows Core/ProductionPath/STA check suites.
+
+Do not create any Test ZIP, installer, release, update manifest, or production package.
