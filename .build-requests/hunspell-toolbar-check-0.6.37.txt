@@ -1,0 +1,7 @@
+Scenario Forge 0.6.37 Hunspell and editor toolbar check-only request.
+Private source repository: Luncor/ScenarioForge
+Private source branch: fix/tiptap-native-document-source-2026-12-03
+Private source SHA: 8334aec59274d2634eb97c7debcc49921385ffee
+
+Changes: automatic Hunspell superseded-snapshot retry; Hunspell status converted to a green/amber/red recheck button; word/character metrics restored at lower-right document margin; Speak button no longer remains disabled/visually pressed once modal playback opens; CSS language chevron.
+Run offline Tiptap Node tests/build, CoreChecks, ProductionPathChecks, and isolated WPF/STA checks. Do not create a Test ZIP or production package.
