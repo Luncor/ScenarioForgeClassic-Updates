@@ -1,0 +1,10 @@
+Automated check-only request — retry after removing the remaining Global Search legacy-source call.
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/tiptap-native-document-source-2026-12-03
+Exact source SHA: d074678eab1f0bf3755909168ca1187fd3a39aea
+Mode: [test-check]
+
+Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+
+The prior check passed Node bundle, CoreChecks (295/0) and production AppPaths (6/0), then exposed one remaining old four-argument ProjectTextProjection call in GlobalSearchDialog. This retry verifies that it and the broader WPF/STA suite are now clean.
