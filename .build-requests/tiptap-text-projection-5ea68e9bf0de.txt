@@ -1,0 +1,14 @@
+Scenario Forge test-only verification request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source SHA: 5ea68e9bf0de0e0375d4cf469976b6acf4c89a17
+Build mode: check only
+
+Purpose:
+- Verify the Tiptap plain-text projection service.
+- Verify exports select the current saved Tiptap document.
+- Verify preserved legacy text and RTF data remains unchanged.
+- Run the standard Node, Core, ProductionPath and isolated STA checks.
+
+This request must not create a Test ZIP, installer, release, update manifest or production package.
