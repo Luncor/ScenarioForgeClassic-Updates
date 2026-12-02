@@ -1,0 +1,18 @@
+Scenario Forge exact-source Windows check-only verification
+
+Private source repository: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: b3ba7c5af77d4344988e38994c688dec39f853e6
+Build mode: check only
+
+Verify the latest Introduction XAML importer changes:
+- whitespace handling and xml:space preserve,
+- FlowDocument/Section inherited formatting,
+- mapped-attribute fail-closed checks,
+- image manifest mismatch validation,
+- image and table Tiptap document schema,
+- plain-text projection with empty paragraphs.
+
+Run Node editor tests/build plus Windows Core, ProductionPath, isolated STA, and application compilation.
+
+No Test ZIP, installer, prerelease, release, update manifest or production package.
