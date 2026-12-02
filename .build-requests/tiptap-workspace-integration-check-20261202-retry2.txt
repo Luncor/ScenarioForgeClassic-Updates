@@ -1,0 +1,1 @@
+Check-only request for exact source 82981e8f1bc16c98a28a154c0c7cfedf56790a57 after retaining CSS priority in the decimal font-size normalizer.
