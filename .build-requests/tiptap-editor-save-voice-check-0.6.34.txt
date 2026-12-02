@@ -1,19 +1,20 @@
-Automated check-only request for Scenario Forge 0.6.34 editor-save, popup and speech controls.
+Scenario Forge 0.6.34 isolated Test package build request.
 
 Private source repository: Luncor/ScenarioForge
 Source branch: fix/0.6.34-editor-save-voice-popup-behavior
 Exact source SHA: 3b1c897cc1c2fec1fc4094afb98f19228bbf01e9
-Mode: [test-check]
+Mode: [test-build]
 
-Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+Build the Windows x64/.NET 10 isolated Test ZIP and publish it as a prerelease. Do not run the production installer, production release, production update manifest or any production deployment step.
 
-Validate:
-- Explicitly flush and verify the live Tiptap JSON/revision before Lore card save/navigation. A failed/timed-out snapshot must keep the current card open.
-- Recover valid latest snapshots when an earlier background changed notification advanced the revision gate but failed conversion.
-- Prevent autosave timer reentrancy during the nested dispatcher snapshot handshake.
-- Send and handle Hunspell superseded-revision responses so Checking cannot remain stuck.
-- Fix Speak/Dictate request feedback and revision handling, open speech playback outside the WebView2 message callback and acknowledge when the player window appears.
-- Selecting English/Turkish from Read starts narration in that language; Speak remains available as a second way to open the player.
-- Add anchored Read language selection, outside-click popup dismissal, compact editor-owned context menu, neutral Speak appearance and preserved font-size selection.
-- Keep runtime legacy RTF conversion disabled; verify converter-bound Tiptap JSON is authoritative and original RTF recovery data remains untouched.
-- Keep Dictate's setup state visible during potentially long first-run offline model downloads; do not clear the request while the native model-loading task can still activate the microphone later.
+The exact source revision has already passed the complete Windows x64 build-check, including the offline Tiptap bundle, Core checks, production-path compile verification and isolated WPF/STA safety checks.
+
+The Test package includes:
+- A verified final Tiptap JSON/revision snapshot before every Lore-card save/navigation; navigation is blocked if the live snapshot cannot be verified.
+- Recovery of the latest valid frontend snapshot if an earlier background change notification advanced the revision gate but failed snapshot conversion.
+- Autosave timer protection during the snapshot handshake.
+- Hunspell stale-revision recovery so spelling status does not remain stuck at Checking.
+- Speak opens the WPF playback window after the WebView2 callback; Read language selection starts narration in English or Turkish.
+- Dictate reports immediate request acceptance and ongoing offline model preparation; no premature timeout can leave a background microphone session without a UI state.
+- Compact right-click context menu, outside-click popup dismissal, anchored Read language popup, neutral Speak button appearance and preserved font-size selection.
+- Runtime legacy RTF import remains disabled; converter-prepared Tiptap JSON remains the editable source and original legacy content stays untouched.
