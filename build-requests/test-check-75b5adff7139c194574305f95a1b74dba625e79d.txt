@@ -1,0 +1,1 @@
+Windows-only Core, WPF compile and STA safety checks for the isolated Tiptap recovery, Lore toolbar and full-page scrolling fixes.
