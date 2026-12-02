@@ -1,0 +1,14 @@
+Scenario Forge test-only Windows build and verification request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source SHA: bd2488e80064d8ba8700b8e933b23712a5e2df96
+Build mode: check only
+
+Purpose:
+- Compile the reusable Tiptap WebView2 control and its workspace integration.
+- Run Tiptap Node tests and build.
+- Run all Windows Core, ProductionPath, and isolated STA safety checks.
+- Confirm that card, note and scenario editor hosts are wired to the shared Tiptap control.
+
+This is a check-only request. Do not create a Test ZIP, installer, release, update manifest or production package.
