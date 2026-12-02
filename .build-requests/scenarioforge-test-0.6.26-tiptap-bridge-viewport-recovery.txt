@@ -1,0 +1,5 @@
+Isolated Test ZIP request for Scenario Forge 0.6.26 Tiptap bridge, clipped workspace viewport and legacy-import recovery.
+Private source: Luncor/ScenarioForge@7fbea1c7c0444df18e7ce42806c94642a1d9783d
+Branch: refactor/main-window-god-class
+Version: 0.6.26
+Keep stable production main (0.6.22) untouched. Do not publish installer/update manifest/production release.
