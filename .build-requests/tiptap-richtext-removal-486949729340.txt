@@ -1,0 +1,10 @@
+Scenario Forge exact-source Windows x64 check-only validation
+
+Private source repository: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: 48694972934018a76d3441201871030643624dc2
+Mode: check only
+
+Validate production Tiptap-only editor migration, removal of RichTextEditor support files, removal of Emoji.Wpf and Windows SpellCheckService, settings-backed PersonalDictionaryService, Tiptap RTF import, Introduction XamlPackage image migration, Node build/tests, Core, ProductionPath, isolated STA safety tests, and regular Windows x64 application compilation.
+
+No Test ZIP, installer, release, prerelease, update manifest, or production package.
