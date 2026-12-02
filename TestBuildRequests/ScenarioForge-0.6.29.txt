@@ -2,6 +2,6 @@ Scenario Forge isolated Tiptap usability test build
 
 Source repository: Luncor/ScenarioForge
 Source branch: fix/0.6.29-tiptap-viewport-bridge
-Source commit: c20a724c070bd75dce36d0c8fdc4ae48864db2c2
+Source commit: 7a6a7fbcf6dbce7c2ecf7bdf665e1098f59e2893
 
 Test-only request. Do not publish production artifacts or update manifests.
