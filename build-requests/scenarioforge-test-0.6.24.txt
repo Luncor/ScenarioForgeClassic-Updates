@@ -1,0 +1,6 @@
+Scenario Forge isolated Test build request
+App version: 0.6.24
+Source repository: Luncor/ScenarioForge
+Source branch: refactor/main-window-god-class
+Exact source commit: 63fdbe6975971a0b713d947b559085fe4f9b4e63
+Mode: Test package only; never publish production installer, latest.json or stable release.
