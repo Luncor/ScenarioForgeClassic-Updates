@@ -56,7 +56,8 @@ jobs:
             'visual/atlas5-crimson-frames',
             'fix/0.6.29-tiptap-viewport-bridge',
             'fix/0.6.29-tiptap-content-scroll-recovery',
-            'fix/0.6.30-tiptap-input-focus'
+            'fix/0.6.30-tiptap-input-focus',
+            'fix/0.6.33-tiptap-bridge-editor-polish'
           )
           if ($env:EVENT_NAME -eq 'repository_dispatch') {
             if ($env:SOURCE_REPOSITORY -ne 'Luncor/ScenarioForge') {
@@ -71,7 +72,8 @@ jobs:
               $expectedRef = 'main'
               $publish = 'true'
             } elseif ($env:EVENT_ACTION -eq 'scenarioforge_test_build') {
-              if (@('refactor/main-window-god-class', 'visual/atlas5-crimson-frames', 'fix/0.6.29-tiptap-viewport-bridge', 'fix/0.6.29-tiptap-content-scroll-recovery', 'fix/0.6.30-tiptap-input-focus') -notcontains $env:SOURCE_REF) {
+              if (@('refactor/main-window-god-class', 'visual/atlas5-crimson-frames', 'fix/0.6.29-tiptap-viewport-bridge', 'fix/0.6.29-tiptap-content-scroll-recovery', 'fix/0.6.30-tiptap-input-focus',
+            'fix/0.6.33-tiptap-bridge-editor-polish') -notcontains $env:SOURCE_REF) {
                 throw "Test builds are restricted to approved private test branches. Received: $($env:SOURCE_REF)"
               }
               $mode = 'test'

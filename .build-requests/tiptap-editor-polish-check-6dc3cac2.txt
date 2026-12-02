@@ -1,0 +1,17 @@
+Automated check-only request for Scenario Forge Tiptap editor bridge and UI fixes.
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/0.6.33-tiptap-bridge-editor-polish
+Exact source SHA: 6dc3cac23775fcd8afb6b3591216c0185974c7df
+Mode: [test-check]
+
+Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+
+Changes under test:
+- Restore the complete Tiptap WebView2-to-WPF message routing for document changes, Save, Hunspell, spell suggestions, personal dictionary, Lore inline links, text analysis, narration and dictation.
+- Add revision-safe dirty-state and snapshot handling.
+- Replace the font datalist with an installed-font search and live typeface preview picker.
+- Hide the Lore Link toolbar button while retaining the right-click inline-link command; keep Relations tab separate.
+- Remove the persistent selected appearance from the Color control and reduce default paragraph spacing.
+- Recalculate full Tiptap content height, route vertical wheel scrolling to the outer Lore page and use an opaque embedded editor background.
+- Replace displaced native toolbar title popups with viewport-anchored tooltips.
