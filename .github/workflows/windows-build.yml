@@ -402,8 +402,11 @@ jobs:
             **TEST BUILD ONLY — NOT A PRODUCTION RELEASE**
 
             This portable ZIP is built from the exact private development source revision shown below.
-            It includes Tiptap editor usability fixes for Lore-card writing space, page scrolling, toolbar wrapping, visible text-area background, compact routine status messages and safer legacy-text synchronization.
-            Introduction XAML alignment handling is more tolerant; existing legacy RTF, plain-text, XAML and image sources remain preserved.
+
+            **Tiptap is the authoritative runtime document format.** Existing version-1 converted Tiptap documents remain readable without checking their old legacy-source fingerprints. New saves use a standalone version-2 Tiptap document envelope. The editor, global search, project comparison, Game Hub statistics and export projections read the current Tiptap content rather than treating old text/RTF/XAML files as competing sources.
+
+            Plain-text files and card/note text fields are one-way readable projections from Tiptap. Original RTF and Introduction XAML/XamlPackage files remain archival files and are not used as editor fallbacks. Project ZIP backups include a Windows/Notepad-readable `Readable` folder generated from Tiptap documents; older records without a Tiptap sidecar retain their existing plain-text view in the backup only.
+
             It runs under the isolated ScenarioForge-Test profile and project root. The production updater is disabled; this package contains no production installer or update manifest and cannot become the public latest release.
 
             Private source commit: ${{ steps.revision.outputs.source_sha }}
