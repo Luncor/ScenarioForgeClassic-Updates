@@ -1,0 +1,15 @@
+Scenario Forge exact-source Windows check-only verification
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source SHA: 0a1f24f539280ee0fa0a79420c9c7da69dce4bb0
+Mode: check only
+
+Verify the post-RichTextEditor-removal application state:
+- normal and test app builds with the reusable TiptapEditorControl;
+- all .NET references compile after removing RichTextEditor.cs and its Introduction recovery service;
+- Introduction XAML and legacy XamlPackage conversion compile and pass;
+- Node editor tests and offline bundle build;
+- Core, ProductionPath, and isolated STA safety suites.
+
+Do not create any Test ZIP, installer, prerelease, release, update manifest, or production package.
