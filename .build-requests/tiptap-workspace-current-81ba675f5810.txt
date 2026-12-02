@@ -1,0 +1,15 @@
+Scenario Forge test-only validation request
+
+Private source repository: Luncor/ScenarioForge
+Private source branch: refactor/main-window-god-class
+Exact private source SHA: 81ba675f5810db61607eb0370602fe8ad4d2b867
+Build mode: check only
+
+Verify:
+- reusable Tiptap WebView2 editor surface and workspace integration;
+- Tiptap JavaScript unit tests and offline bundle build;
+- Introduction XAML importer and its preservation tests;
+- Core, ProductionPath, and isolated STA safety suites;
+- Windows x64 app build.
+
+Do not create a Test ZIP, installer, prerelease, release, update manifest, or production package.
