@@ -1,0 +1,10 @@
+Scenario Forge exact-source build/check only
+
+Private source: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: 5b18116212841bb6e3bf05519630f2ed28cb04d3
+Mode: check only
+
+Verify normal and test build configurations after making the shared Tiptap control unconditional, bundling EditorWeb for production, and removing the Tiptap modal shell. Run JavaScript build/tests and all Windows checks.
+
+No package, Test ZIP, installer, prerelease, update manifest, or release.
