@@ -1,0 +1,16 @@
+Scenario Forge exact-source production Tiptap verification
+
+Private source repository: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: 75c811b1d119b0734dcb8d8553fbb21591b4eb04
+Build mode: check only
+
+Validate:
+- TiptapEditorControl is compiled in the normal production application, not only under SCENARIOFORGE_TEST_BUILD.
+- WebView2 and RtfPipe are restored for production.
+- EditorWeb assets are copied for build/publish.
+- Classic and Game Hub Lore cards both render through the shared Tiptap control.
+- Introduction XAML import and media/table schema tests.
+- Node editor tests/build plus Core, ProductionPath, and isolated STA checks.
+
+Do not create a Test ZIP, installer, release, prerelease, update manifest, or production package.
