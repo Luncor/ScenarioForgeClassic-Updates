@@ -1,0 +1,10 @@
+Scenario Forge check-only Windows build
+
+Source: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: e00d2864793f3e098f564e5023be79ae0737521c
+Mode: check only
+
+Verify compilation after removing remaining Window-specific owner/Close references from the reusable Tiptap UserControl; also validate the strict JSON node allowlist for imported Introduction images/tables and run the complete offline Node and Windows test/build suites.
+
+Do not create Test ZIP, installer, prerelease, release, update manifest, or production package.
