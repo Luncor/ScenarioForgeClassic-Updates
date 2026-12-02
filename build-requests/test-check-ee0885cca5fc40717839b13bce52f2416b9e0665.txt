@@ -1,0 +1,1 @@
+Windows-only Core, WPF compile and STA checks for the Game Hub Lore ScrollViewer WebView2CompositionControl focus fix, input telemetry and spell-check Settings guidance.
