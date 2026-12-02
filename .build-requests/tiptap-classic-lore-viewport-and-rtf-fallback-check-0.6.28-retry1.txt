@@ -1,0 +1,6 @@
+Exact-source test-check retry 1 for Scenario Forge 0.6.28.
+Scope: finite Classic Lore Tiptap viewport; verified whitespace-tolerant legacy import; additive plain-text recovery view when RTF conversion cannot be represented; compact status/banner and direct ProseMirror contenteditable styles.
+Private source: Luncor/ScenarioForge@9e3d21321433bb4c6ae1516e70f484fd1701580d
+Branch: refactor/main-window-god-class
+Version: 0.6.28
+Check-only: do not create a Test ZIP, installer, update manifest, prerelease or production release.
