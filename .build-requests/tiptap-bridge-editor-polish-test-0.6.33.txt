@@ -1,0 +1,10 @@
+Request an isolated Scenario Forge Test ZIP for version 0.6.33 using the exact checked source revision.
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/0.6.33-tiptap-bridge-editor-polish
+Exact source SHA: 575de8acc88ab9528c40ea78d6bd4a6a86b34b8e
+Mode: [test-build]
+
+Include the complete restored Tiptap/WPF bridge, save and Hunspell fixes, searchable typeface preview picker, editor page scroll/height/background fixes, compact paragraph spacing, neutral Color button, right-click-only inline Lore links, and correctly anchored tooltips. Include the frontend/WPF bridge-routing regression test.
+
+Build a separate Test ZIP only. Do not publish a production installer, production update manifest, or production release.
