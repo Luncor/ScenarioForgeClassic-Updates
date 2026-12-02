@@ -1,0 +1,8 @@
+Scenario Forge 0.6.37 isolated Test build request.
+Private source repository: Luncor/ScenarioForge
+Private source branch: fix/tiptap-native-document-source-2026-12-03
+Private source SHA: 8334aec59274d2634eb97c7debcc49921385ffee
+
+Changes: automatically retry Hunspell when a revision snapshot is superseded; compact green/amber/red recheck indicator; restore lower-right word and character metrics; Speak button returns to normal after the narration window opens; replace the Read language text arrow with a CSS chevron.
+Keep the portable ZIP backup and Readable text export behavior unchanged.
+Run full Windows x64 Test build, verify package identity and contents, publish isolated Test prerelease only. Do not publish production release or production update manifest.
