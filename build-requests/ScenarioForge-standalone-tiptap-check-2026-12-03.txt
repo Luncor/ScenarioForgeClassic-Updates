@@ -1,0 +1,15 @@
+Automated check-only request
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/tiptap-native-document-source-2026-12-03
+Exact source SHA: d49f015695320c711663876c9b0059853e16da88
+Mode: [test-check]
+
+Run the Windows x64/.NET 10 build, offline Tiptap Node tests and bundle build, CoreChecks, ProductionPathChecks and isolated STA SafetyChecks only. Do not create or publish a Test ZIP, installer, update manifest or release.
+
+Acceptance focus:
+- Tiptap version 2 is self-contained and has no legacy source fingerprint.
+- Existing version 1 Tiptap documents open while ignoring sourceFormat/sourceFingerprint.
+- Runtime editor load/save/navigation no longer reads legacy plain text, RTF or Introduction XAML sources.
+- Card, note and scenario saves refresh portable plain-text projections from Tiptap.
+- ZIP backup includes Readable/INDEX.txt and current Notepad-readable card, note and scenario TXT projections.
