@@ -1,0 +1,1 @@
+Windows-only Core, WPF compile and STA safety checks for RTF-visible-text validation, Introduction source verification, full-page Lore scrolling and the editor tint toolbar action.
