@@ -1,0 +1,1 @@
+Isolated Scenario Forge Test 0.6.30 build. Includes WPF RTF-visible-text validation/recovery, Introduction source verification, Classic/Game Hub card tint toolbar action and full-page Lore dossier scrolling.
