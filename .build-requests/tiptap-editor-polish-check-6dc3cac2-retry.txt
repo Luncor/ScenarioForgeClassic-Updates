@@ -1,0 +1,1 @@
+Retry the automated check-only build for the exact Scenario Forge 0.6.33 editor-polish source SHA after publishing the new allowed test branch.
