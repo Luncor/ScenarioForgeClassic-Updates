@@ -1,0 +1,7 @@
+Scenario Forge scenario editor focus and Introduction image insertion check.
+Private source repository: Luncor/ScenarioForge
+Private source branch: fix/tiptap-native-document-source-2026-12-03
+Private source SHA: 18dbd093f7282ff015129b7865af6640b298e852
+
+This is a compile and automated-check request only. It must not publish a Test ZIP or production package.
+Changes: disable focus/tab-stop on the scenario document ScrollViewer; add Introduction-only image-picker UI using the existing project asset library and Tiptap scenarioImage node.
