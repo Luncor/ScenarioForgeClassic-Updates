@@ -1,0 +1,1 @@
+Windows-only Core, WPF compile and STA safety checks after correcting the legacy WPF RTF text projection call.
