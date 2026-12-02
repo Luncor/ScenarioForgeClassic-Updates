@@ -1,0 +1,10 @@
+Scenario Forge exact-source validation - check only
+
+Private source repository: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: d81939fb051c8ee9f85f6e9bc2e313f9ba9961de
+Mode: check only
+
+Run the full Node editor tests/build and Windows x64 build/checks after adding end-to-end Tiptap serialization tests for Introduction image and table nodes. Verify post-RichTextEditor removal compiles.
+
+Do not make a Test ZIP, installer, prerelease, release, update manifest, or production package.
