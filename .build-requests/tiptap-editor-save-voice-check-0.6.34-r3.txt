@@ -1,0 +1,17 @@
+Exact-source Test CHECK for Scenario Forge 0.6.34.
+
+Source repository: Luncor/ScenarioForge
+Source branch: fix/0.6.34-editor-save-voice-popup-behavior
+Exact source SHA: aa1ccaad1576b49ecb2fab04441d1282e4e21866
+Mode: [test-check]
+
+Run Windows x64/.NET 10 build, offline Tiptap Node tests/build, CoreChecks, ProductionPathChecks, and STA SafetyChecks. Do not publish any ZIP, installer, manifest, or release.
+
+Required regressions:
+- Tiptap converter fingerprint match makes edited Tiptap JSON authoritative even when its text differs from pre-conversion text.
+- Editor startup no longer decodes old RTF text or compares it with current Tiptap text.
+- Source-fingerprint mismatch recovery uses only plain text / Introduction XAML and refuses unverified content.
+- Verified last Tiptap snapshot before card navigation; failed snapshot leaves card open.
+- Hunspell stale-revision requests recover from Checking.
+- Speak dialog is opened after WebView2 message callback returns and reports open/closed/error states.
+- Read language picker, outside-click menu dismissal, compact custom context menu, font-size selection retention.
