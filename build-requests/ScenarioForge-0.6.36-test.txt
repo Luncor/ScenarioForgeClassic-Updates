@@ -1,0 +1,8 @@
+Scenario Forge isolated Windows Test package request
+Version: 0.6.36
+Source repository: Luncor/ScenarioForge
+Source branch: feature/0.6.36-tiptap-introduction-images
+Source commit: 68c611dcde4205b2d12dccccccefa435e396ea5a
+Mode: isolated-test-build
+Production release: forbidden
+Production update manifest: skipped
