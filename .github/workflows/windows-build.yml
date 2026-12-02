@@ -58,7 +58,8 @@ jobs:
             'fix/0.6.29-tiptap-content-scroll-recovery',
             'fix/0.6.30-tiptap-input-focus',
             'fix/0.6.33-tiptap-bridge-editor-polish',
-            'fix/0.6.34-editor-save-voice-popup-behavior'
+            'fix/0.6.34-editor-save-voice-popup-behavior',
+            'fix/0.6.35-tiptap-close-recovery'
           )
           if ($env:EVENT_NAME -eq 'repository_dispatch') {
             if ($env:SOURCE_REPOSITORY -ne 'Luncor/ScenarioForge') {
