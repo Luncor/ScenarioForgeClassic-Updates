@@ -1,0 +1,5 @@
+Exact-source test-check for Scenario Forge 0.6.27 WebView2CompositionControl SDK runtime dependency fix.
+Private source: Luncor/ScenarioForge@1b75c99c5cebea6a4aeade4d2ee7af32fe8c02b1
+Branch: refactor/main-window-god-class
+Version: 0.6.27
+Check-only: do not create a Test ZIP, installer, update manifest, prerelease or production release.
