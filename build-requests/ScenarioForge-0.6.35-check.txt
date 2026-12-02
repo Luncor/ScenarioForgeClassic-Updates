@@ -1,8 +1,8 @@
-Scenario Forge isolated Windows check request
+Scenario Forge isolated Windows Test package request
 Version: 0.6.35
 Source repository: Luncor/ScenarioForge
 Source branch: fix/0.6.35-tiptap-close-recovery
 Source commit: 0273be7744f1f52fb2f244e03f3385b22836927a
-Mode: check-only
+Mode: isolated-test-build
 Production release: forbidden
-Test ZIP publication: skipped
+Production update manifest: skipped
