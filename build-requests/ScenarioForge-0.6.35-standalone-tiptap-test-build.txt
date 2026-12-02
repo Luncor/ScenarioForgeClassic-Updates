@@ -1,0 +1,22 @@
+Scenario Forge isolated Tiptap editor test build
+
+Private source repository: Luncor/ScenarioForge
+Source branch: fix/tiptap-native-document-source-2026-12-03
+Exact source SHA: d35162e0b59b8225736bbe955ed13fb2ccee65ca
+Mode: [test-build]
+
+Build and publish the isolated ScenarioForge-Test ZIP only.
+
+Required validation before packaging:
+- Bundled offline Tiptap editor build
+- .NET 10 Windows x64 application build
+- CoreChecks
+- ProductionPathChecks
+- Isolated STA SafetyChecks
+
+Package requirements:
+- Verify the package contains App\ScenarioForge.exe and the bundled EditorWeb assets.
+- Keep the isolated ScenarioForge-Test profile and project root.
+- Include no production installer and no production update manifest.
+- Publish as a prerelease with make_latest=false.
+- Do not publish or update the production application.
