@@ -1,0 +1,15 @@
+Scenario Forge exact-source check-only Windows verification
+
+Private source repository: Luncor/ScenarioForge
+Branch: refactor/main-window-god-class
+Exact source SHA: 8bd11c7ce9e37cee6e826660fa2bb25e82a9194a
+Mode: check only
+
+Validate:
+- TiptapDocumentFormat accepts the new Introduction source format, image nodes, table nodes and their metadata;
+- Introduction image and table JSON pass the same Save envelope used by the running editor;
+- embedded Tiptap UserControl and all application call sites compile;
+- XamlPackage migration real-data safety tests pass;
+- production and test app builds, Node offline editor build/tests, Core, ProductionPath and isolated STA suites pass.
+
+Do not create any Test ZIP, installer, prerelease, release, update manifest or production package.
