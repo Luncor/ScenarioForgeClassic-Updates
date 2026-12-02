@@ -1,0 +1,6 @@
+Isolated Test ZIP request for Scenario Forge 0.6.27.
+Fix: Windows 10 versioned TFM for WebView2CompositionControl and runtime assertion for Microsoft.Windows.SDK.NET.
+Exact private source: Luncor/ScenarioForge@ada0f89ca62ee4cc85c0301c9e7b290c6365e5c3
+Branch: refactor/main-window-god-class
+Version: 0.6.27
+Keep stable production main (0.6.22) untouched. Do not publish installer, production update manifest or production release.
