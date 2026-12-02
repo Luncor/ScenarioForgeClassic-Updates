@@ -1,0 +1,6 @@
+Exact-source test-check for Scenario Forge 0.6.28.
+Scope: finite Classic Lore Tiptap viewport; verified whitespace-tolerant legacy import; additive plain-text recovery view when RTF conversion cannot be represented; compact status/banner and direct ProseMirror contenteditable styles.
+Private source: Luncor/ScenarioForge@09607d3eaf0789b49041c0e41695daa070a97699
+Branch: refactor/main-window-god-class
+Version: 0.6.28
+Check-only: do not create a Test ZIP, installer, update manifest, prerelease or production release.
