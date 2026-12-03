@@ -1,0 +1,6 @@
+Scenario Forge 0.6.42 exact-source CHECK-ONLY rerun after correcting the stale Game Hub editor-surface safety assertion.
+
+Validate the exact private source revision 4069b64fad3a846f9be3ae7be2c1f64f33d549b9 from branch refactor/main-window-god-class.
+Run the Windows x64 compile and full isolated validation sequence: offline Tiptap tests/build, .NET 10, CoreChecks, ProductionPathChecks and the complete STA SafetyChecks suite.
+The 52-part Gothic UI runtime pack is intentionally still incomplete. Confirm that pack-independent geometry/fallback checks run, PNG-dependent rendering checks alone are skipped, and the rest of STA safety checks pass.
+This is CHECK-ONLY. Do not create a Test ZIP, installer, release, update manifest, production artefact or publish any package.
