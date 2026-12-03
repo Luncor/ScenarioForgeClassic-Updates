@@ -1,2 +1,2 @@
-Scenario Forge 0.6.41 gothic visual integration exact-source check
-[test-check] source-sha=f778fe827f032fe63811ddb24cd0330b50a81bbf source-branch=refactor/main-window-god-class
+Scenario Forge 0.6.41 gothic visual integration final-source check
+[test-check] source-sha=760c7635827dd2b31202fc0ff33a3da9532142d2 source-branch=refactor/main-window-god-class
