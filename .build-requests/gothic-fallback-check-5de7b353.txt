@@ -1,0 +1,6 @@
+Scenario Forge 0.6.42 exact-source CHECK-ONLY request for safe optional Gothic asset fallback and updated WPF STA test harness.
+
+This request targets source branch refactor/main-window-god-class at 5de7b35389386e6ff45c90f5f1da354ab1b5d926.
+Run the Windows x64 compile and complete isolated Core, ProductionPath and STA SafetyChecks suites.
+The runtime Gothic ZIP is deliberately not embedded yet. Confirm that the 52-part availability gate skips only PNG-dependent Gothic rendering checks, while pack-independent opening geometry, missing-pack fallback, and all remaining safety checks execute.
+Do not create a Test ZIP, installer, release, update manifest, or production artifact.
