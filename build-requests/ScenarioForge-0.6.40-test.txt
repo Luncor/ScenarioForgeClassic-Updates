@@ -1,0 +1,5 @@
+Scenario Forge 0.6.40 isolated Windows Test ZIP request.
+Private source: Luncor/ScenarioForge
+Source branch: fix/tiptap-native-document-source-2026-12-03
+Source SHA: 9e7df712fbb17d34d5dcb00da4778c1a8e918e9c
+Production publishing is not requested.
