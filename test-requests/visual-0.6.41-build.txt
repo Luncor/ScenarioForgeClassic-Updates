@@ -1,0 +1,2 @@
+Scenario Forge 0.6.41 Gothic Imperial visual integration Test build
+[test-build] source-sha=7cc139bc9f39b29e5f55897fb6038f4d488695b2 source-branch=refactor/main-window-god-class
