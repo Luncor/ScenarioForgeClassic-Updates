@@ -1,0 +1,2 @@
+Scenario Forge 0.6.42 Gothic true-boundary frame verification
+[test-check] source-sha=f95fa9dae86ff47aac6429aa04c893073cdc046e source-branch=refactor/main-window-god-class
