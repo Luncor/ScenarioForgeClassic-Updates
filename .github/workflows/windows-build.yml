@@ -195,7 +195,8 @@ jobs:
             throw "Expected a numeric major.minor.patch version in ScenarioForge.csproj, got: '$appVersion'."
           }
 
-          if ($appVersion -notmatch '^0\.6\.\d+
+          if ($appVersion -notmatch '^0\.6\.\d+$') { throw 'Classic requires a 0.6.x source version.' }
+          if ($env:BUILD_MODE -eq 'test') {
             $headers = @{
               Authorization = "Bearer $env:GH_TOKEN"
               Accept = 'application/vnd.github+json'
