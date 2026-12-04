@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[production-release]')
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[test-check]')
     name: Build Scenario Forge Windows x64
     runs-on: windows-latest
     timeout-minutes: 90
@@ -52,6 +52,7 @@ jobs:
           $publish = 'false'
           $requestedSha = ''
           $allowedTestBranches = @(
+            'release/classic-0.6.23-transition',
             'refactor/main-window-god-class',
             'visual/atlas5-crimson-frames',
             'fix/0.6.29-tiptap-viewport-bridge',
