@@ -1,4 +1,4 @@
-name: Scenario Forge - Public Windows x64 Build, Test and Release
+name: Scenario Forge Classic - Public Windows x64 Release
 
 on:
   # Production build requests are committed here, in the public Updates repo.
@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[production-release]') || contains(github.event.head_commit.message, '[test-build]') || contains(github.event.head_commit.message, '[test-check]')
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[production-release]')
     name: Build Scenario Forge Windows x64
     runs-on: windows-latest
     timeout-minutes: 90
@@ -64,7 +64,7 @@ jobs:
             'fix/tiptap-native-document-source-2026-12-03'
           )
           if ($env:EVENT_NAME -eq 'repository_dispatch') {
-            if ($env:SOURCE_REPOSITORY -ne 'Luncor/ScenarioForge') {
+            if ($env:SOURCE_REPOSITORY -ne 'Luncor/ScenarioForgeClassic') {
               throw "Unexpected source repository: $($env:SOURCE_REPOSITORY)"
             }
 
@@ -169,7 +169,7 @@ jobs:
       - name: Checkout private Scenario Forge source
         uses: actions/checkout@v4
         with:
-          repository: Luncor/ScenarioForge
+          repository: Luncor/ScenarioForgeClassic
           ref: ${{ steps.source.outputs.checkout_ref }}
           token: ${{ secrets.SOURCE_READ_TOKEN }}
           path: source
@@ -188,7 +188,7 @@ jobs:
             throw "Checked out source SHA $actualSha does not match requested SHA $($env:REQUESTED_SHA)."
           }
           "source_sha=$actualSha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Host "Verified private source: Luncor/ScenarioForge@$actualSha"
+          Write-Host "Verified private source: Luncor/ScenarioForgeClassic@$actualSha"
 
       - name: Read source application version and enforce Test sequence
         id: source_version
@@ -212,7 +212,7 @@ jobs:
               Accept = 'application/vnd.github+json'
               'X-GitHub-Api-Version' = '2022-11-28'
             }
-            $releases = @(Invoke-RestMethod -Uri 'https://api.github.com/repos/Luncor/ScenarioForge-Updates/releases?per_page=100' -Headers $headers -Method Get)
+            $releases = @(Invoke-RestMethod -Uri 'https://api.github.com/repos/Luncor/ScenarioForgeClassic-Updates/releases?per_page=100' -Headers $headers -Method Get)
             $latestTestVersion = $null
             foreach ($release in $releases) {
               $tagMatch = [regex]::Match([string]$release.tag_name, '^scenarioforge-test-(\d+\.\d+\.\d+)-run-\d+$')
@@ -497,7 +497,7 @@ jobs:
             appId = 'ScenarioForge'
             version = $updateVersion
             minimumUpdaterVersion = '0.5.6.32'
-            setupUrl = "https://github.com/Luncor/ScenarioForge-Updates/releases/download/$tag/ScenarioForge-Setup-$version.exe"
+            setupUrl = "https://github.com/Luncor/ScenarioForgeClassic-Updates/releases/download/$tag/ScenarioForge-Setup-$version.exe"
             sha256 = $sha256
             releaseNotes = "Scenario Forge $version update"
           }
@@ -514,7 +514,7 @@ jobs:
           tag_name: v${{ steps.version.outputs.app_version }}
           name: Scenario Forge v${{ steps.version.outputs.app_version }}
           target_commitish: main
-          body: "Production Windows x64 release built exclusively from Luncor/ScenarioForge main."
+          body: "Production Windows x64 release built exclusively from Luncor/ScenarioForgeClassic main."
           files: |
             source/dist/Installer/ScenarioForge-Setup-${{ steps.version.outputs.app_version }}.exe
             source/dist/Installer/latest.json
